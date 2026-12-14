@@ -342,3 +342,22 @@ h1, h2, h3, strong, output { font-variant-numeric: lining-nums; }
 .socials a:hover { border-color: var(--accent); color: var(--accent); }
 .nav a:hover { color: var(--accent); }
 .checks li::before { box-shadow: 0 0 0 4px rgba(29, 106, 72, .12); }
+
+/* ---------- reviews ---------- */
+.reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.review { display: flex; flex-direction: column; gap: 20px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: .4s var(--ease); }
+.review:hover { border-color: var(--line-2); transform: translateY(-3px); }
+.review__stars { color: var(--accent); letter-spacing: 3px; font-size: 15px; }
+.review p { flex: 1; color: var(--text-2); font-size: 16px; line-height: 1.65; }
+.review footer { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+.review__ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--bg); font-family: var(--head); font-size: 18px; font-weight: 500; flex: none; }
+.review b { display: block; font-weight: 500; font-size: 15px; }
+.review small { color: var(--muted); font-size: 13px; }
+@media (max-width: 960px) { .reviews__grid { grid-template-columns: 1fr; } }
+.review { box-shadow: 0 1px 2px rgba(1,39,28,.04); }
+.review:hover { box-shadow: 0 24px 48px -24px rgba(1,39,28,.18); }
+.review__ava { color: #fff; }
+
+/* шапка: 7 пунктов меню */
+.nav a, .header__phone { white-space: nowrap; }
+@media (max-width: 1360px) { .header__phone { display: none; } }

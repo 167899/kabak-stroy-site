@@ -22,7 +22,7 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 
 // ---------- reveal on scroll ----------
 const revealTargets = document.querySelectorAll(
-  '.section__head, .service, .gallery__item, .onsite figure, .steps li, .calc__card, .about__media, .about__text, .insta__grid a, .faq details, .lead'
+  '.section__head, .service, .gallery__item, .onsite figure, .steps li, .calc__card, .about__media, .about__text, .insta__grid a, .review, .faq details, .lead'
 );
 revealTargets.forEach(el => el.classList.add('reveal'));
 const io = new IntersectionObserver(entries => {
