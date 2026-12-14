@@ -372,3 +372,6 @@ body { background:
 .gallery__item { aspect-ratio: 4 / 5; }
 .gallery .g-wide, .gallery .g-tall { grid-column: auto; grid-row: auto; }
 @media (max-width: 960px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+/* без анимаций появления: всё видно сразу */
+.reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
