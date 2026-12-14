@@ -360,3 +360,6 @@ body { background:
 
 /* карусели: только горизонтальная прокрутка, без «езды» вверх-вниз */
 .reviews__grid { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; padding-top: 6px; padding-bottom: 6px; }
+
+/* фото услуг показываются только на телефоне (css/mobile.css) */
+.service__img { display: none; }
