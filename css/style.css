@@ -318,16 +318,26 @@ h1, h2, h3, strong, output { font-variant-numeric: lining-nums proportional-nums
 .footer .logo__mark { height: 40px; }
 
 /* ---------- reviews ---------- */
-.reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .review { display: flex; flex-direction: column; gap: 18px; padding: 32px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
-.review__stars { color: var(--accent); letter-spacing: 3px; font-size: 16px; }
 .review p { flex: 1; color: var(--ink-2); font-size: 16px; line-height: 1.65; }
 .review footer { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
 .review__ava { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--dark); color: #e6d39b; font-family: var(--head); font-size: 22px; font-weight: 600; flex: none; }
 .review b { display: block; font-size: 15px; }
 .review small { color: var(--muted); font-size: 13px; }
-@media (max-width: 960px) { .reviews__grid { grid-template-columns: 1fr; } }
 
 /* шапка: 7 пунктов меню */
 .nav a, .header__phone { white-space: nowrap; }
 @media (max-width: 1360px) { .header__phone { display: none; } }
+
+/* ---------- reviews carousel ---------- */
+.reviews__grid { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-bottom: 4px; }
+.reviews__grid::-webkit-scrollbar { display: none; }
+.review { scroll-snap-align: start; }
+.review__stars { color: #f4b400; letter-spacing: 3px; font-size: 18px; text-shadow: 0 0 12px rgba(244, 180, 0, .25); }
+.reviews__nav { display: flex; gap: 10px; flex: none; }
+.reviews__btn { width: 52px; height: 52px; border-radius: 50%; font-size: 20px; cursor: pointer; background: transparent; transition: .25s; }
+@media (max-width: 960px) { .reviews__grid { grid-template-columns: none; grid-auto-columns: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .reviews__grid { grid-auto-columns: 88%; gap: 12px; } }
+.reviews__btn { border: 1px solid var(--line); color: var(--ink); }
+.reviews__btn:hover { background: var(--dark); color: #e6d39b; border-color: var(--dark); }
+.review__stars { color: #e3ae36; text-shadow: none; }

@@ -327,18 +327,27 @@ body { background:
 .about__media img { filter: none; }
 
 /* ---------- reviews ---------- */
-.reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .review { display: flex; flex-direction: column; gap: 20px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: .4s var(--ease); }
 .review:hover { border-color: var(--line-2); transform: translateY(-3px); }
-.review__stars { color: var(--accent); letter-spacing: 3px; font-size: 15px; }
 .review p { flex: 1; color: var(--text-2); font-size: 16px; line-height: 1.65; }
 .review footer { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
 .review__ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--bg); font-family: var(--head); font-size: 18px; font-weight: 500; flex: none; }
 .review b { display: block; font-weight: 500; font-size: 15px; }
 .review small { color: var(--muted); font-size: 13px; }
-@media (max-width: 960px) { .reviews__grid { grid-template-columns: 1fr; } }
 .review { backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
 
 /* шапка: 7 пунктов меню */
 .nav a, .header__phone { white-space: nowrap; }
 @media (max-width: 1360px) { .header__phone { display: none; } }
+
+/* ---------- reviews carousel ---------- */
+.reviews__grid { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-bottom: 4px; }
+.reviews__grid::-webkit-scrollbar { display: none; }
+.review { scroll-snap-align: start; }
+.review__stars { color: #f4b400; letter-spacing: 3px; font-size: 18px; text-shadow: 0 0 12px rgba(244, 180, 0, .25); }
+.reviews__nav { display: flex; gap: 10px; flex: none; }
+.reviews__btn { width: 52px; height: 52px; border-radius: 50%; font-size: 20px; cursor: pointer; background: transparent; transition: .25s; }
+@media (max-width: 960px) { .reviews__grid { grid-template-columns: none; grid-auto-columns: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .reviews__grid { grid-auto-columns: 88%; gap: 12px; } }
+.reviews__btn { border: 1px solid var(--line-2); color: var(--text); backdrop-filter: blur(10px); }
+.reviews__btn:hover { background: var(--text); color: var(--bg); }

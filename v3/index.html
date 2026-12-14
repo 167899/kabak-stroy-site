@@ -277,12 +277,15 @@
 <!-- ============ REVIEWS ============ -->
 <section class="section reviews" id="reviews">
   <div class="container">
-    <div class="section__head">
+    <div class="section__head section__head--row">
+      <div>
       <p class="eyebrow">Відгуки</p>
-      <h2 class="section__title">Що кажуть <em>наші клієнти</em></h2>
+      <h2 class="section__title">Відгуки <em>клієнтів</em></h2>
       <p class="section__sub">Демо: приклади відгуків для макета — замінимо на реальні відгуки клієнтів Kabak Stroy.</p>
     </div>
-    <div class="reviews__grid">
+      <div class="reviews__nav"><button type="button" class="reviews__btn" data-dir="-1" aria-label="Попередній відгук">←</button><button type="button" class="reviews__btn" data-dir="1" aria-label="Наступний відгук">→</button></div>
+    </div>
+    <div class="reviews__grid" id="reviewsTrack">
       <article class="review">
         <div class="review__stars" aria-label="5 з 5">★★★★★</div>
         <p>«Робили ремонт «від бетону». Кошторис погодили одразу, і він не змінився до кінця. Щотижня отримувала фото та відео з об'єкта — жодного разу не довелося їхати перевіряти.»</p>
@@ -297,6 +300,21 @@
         <div class="review__stars" aria-label="5 з 5">★★★★★</div>
         <p>«Ми жили в іншому місті, тож весь ремонт контролювали дистанційно. Терміни з договору дотримали, оплачували поетапно. Здали квартиру чисту, з гарантією.»</p>
         <footer><span class="review__ava">І</span><div><b>Ірина та Максим</b><small>3-кімнатна квартира, 92 м²</small></div></footer>
+      </article>
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«Звернулася з невеликим бюджетом — допомогли розставити пріоритети і нічого не нав'язували. Стіни після машинної штукатурки рівні, шпалери лягли без жодної хвилі.»</p>
+        <footer><span class="review__ava">Н</span><div><b>Наталія</b><small>Однокімнатна квартира, 41 м²</small></div></footer>
+      </article>
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«Робили оздоблення будинку та фасад. Бригада працювала акуратно, сміття вивозили регулярно. Що важливо — завжди на зв'язку, відповідали на будь-які питання.»</p>
+        <footer><span class="review__ava">С</span><div><b>Сергій</b><small>Приватний будинок, оздоблення</small></div></footer>
+      </article>
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«У мене був готовий дизайн-проєкт, і хлопці реалізували його один в один, навіть складні вузли зі світлом. Тепер рекомендую Kabak Stroy друзям.»</p>
+        <footer><span class="review__ava">В</span><div><b>Вікторія</b><small>Квартира за дизайн-проєктом, 78 м²</small></div></footer>
       </article>
     </div>
   </div>

@@ -95,3 +95,20 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') show(cur - 1);
   if (e.key === 'ArrowRight') show(cur + 1);
 });
+
+// ---------- reviews carousel ----------
+const track = document.getElementById('reviewsTrack');
+if (track) {
+  const go = dir => {
+    const card = track.querySelector('.review');
+    const stepW = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+    if (dir > 0 && atEnd) track.scrollTo({ left: 0 });
+    else if (dir < 0 && track.scrollLeft <= 5) track.scrollTo({ left: track.scrollWidth });
+    else track.scrollBy({ left: dir * stepW });
+  };
+  document.querySelectorAll('.reviews__btn').forEach(b => b.addEventListener('click', () => go(+b.dataset.dir)));
+  let auto = setInterval(() => go(1), 6000);
+  track.addEventListener('pointerenter', () => clearInterval(auto));
+  track.addEventListener('pointerleave', () => { clearInterval(auto); auto = setInterval(() => go(1), 6000); });
+}
