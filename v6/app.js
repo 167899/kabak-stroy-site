@@ -32,22 +32,49 @@ $$('.arrows').forEach(group => {
     track.scrollBy({ left: +b.dataset.dir * track.clientWidth * 0.8, behavior: 'smooth' })));
 });
 
-// ---------- квіз ----------
+// ---------- квіз: одразу показує орієнтовну вартість ----------
+// Демо-тарифи (грн за м² робіт, без матеріалів). Реальні ціни компанії підставити тут.
+const TARIFF = {
+  state: {
+    'Голий бетон':    { from: 6000, to: 8000, weeks: 8 },
+    'Старий ремонт':  { from: 6500, to: 8800, weeks: 10 },
+    'Чорнові готові': { from: 3500, to: 5000, weeks: 5 },
+  },
+  object: { 'Квартира': 1, 'Будинок': 1.12, 'Комерція': 0.95 },
+  designPerM2: 700,       // якщо потрібна допомога з дизайн-проєктом
+  weeksPerM2: 0.12,
+};
+
+const money = n => new Intl.NumberFormat('uk-UA').format(Math.round(n / 10000) * 10000);
+const plural = (n, one, few, many) => {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+};
+
+function estimate({ object, state, area, design }) {
+  const t = TARIFF.state[state];
+  const k = TARIFF.object[object];
+  const extra = design === 'Потрібен' ? TARIFF.designPerM2 : 0;
+  const weeks = Math.round((t.weeks + area * TARIFF.weeksPerM2) * (object === 'Будинок' ? 1.2 : 1));
+  return { from: area * (t.from * k + extra), to: area * (t.to * k + extra), weeks };
+}
+
 class Quiz {
   constructor(form) {
     this.form = form;
     this.steps = $$('.q', form);
-    this.step = 0;
     this.next = $('#quizNext');
     this.back = $('#quizBack');
     this.err = $('#quizErr');
+    this.result = $('#quizResult');
     this.next.addEventListener('click', () => this.forward());
     this.back.addEventListener('click', () => this.go(this.step - 1));
-    form.addEventListener('submit', e => { e.preventDefault(); this.forward(); });
-    // одна відповідь — одразу наступний крок
-    $$('.q input[type="radio"]', form).forEach(r => r.addEventListener('change', () => {
-      if (r.name !== 'channel') setTimeout(() => this.forward(), 180);
-    }));
+    $('#quizAgain').addEventListener('click', () => this.go(0));
+    form.addEventListener('submit', e => { e.preventDefault(); this.result.hidden ? this.forward() : this.send(); });
+    $$('.q input[type="radio"]', form).forEach(r =>
+      r.addEventListener('change', () => setTimeout(() => this.forward(), 180)));
     const area = $('#area');
     const paint = () => {
       $('#areaOut').textContent = area.value;
@@ -58,44 +85,56 @@ class Quiz {
     this.go(0);
   }
 
-  missing() {
-    const fs = this.steps[this.step];
-    const radios = $$('input[type="radio"]', fs);
-    if (radios.length && !radios.some(r => r.checked)) return 'Оберіть один варіант.';
-    const phone = $('input[type="tel"]', fs);
-    if (phone) {
-      const ok = phone.value.replace(/\D/g, '').length >= 10;
-      phone.setAttribute('aria-invalid', String(!ok));
-      if (!ok) { phone.focus(); return 'Вкажіть номер телефону, щоб ми надіслали кошторис.'; }
-    }
-    return '';
+  answers() {
+    const f = this.form.elements;
+    return { object: f.object.value, state: f.state.value, area: +f.area.value, design: f.design.value };
   }
 
   forward() {
-    const problem = this.missing();
+    const radios = $$('input[type="radio"]', this.steps[this.step]);
+    const problem = radios.length && !radios.some(r => r.checked) ? 'Оберіть один варіант.' : '';
     this.err.textContent = problem;
     if (problem) return;
-    if (this.step === this.steps.length - 1) return this.finish();
+    if (this.step === this.steps.length - 1) return this.show();
     this.go(this.step + 1);
   }
 
   go(i) {
     this.step = Math.max(0, i);
     this.err.textContent = '';
+    this.result.hidden = true;
+    $('.quiz__nav', this.form).hidden = false;
     this.steps.forEach((s, n) => s.classList.toggle('is-on', n === this.step));
     const total = this.steps.length;
-    $('#quizBar').style.width = ((this.step + 1) / total) * 100 + '%';
-    $('#quizCount').textContent = `Крок ${this.step + 1} з ${total}`;
+    $('#quizBar').style.width = ((this.step + 1) / (total + 1)) * 100 + '%';
+    $('#quizCount').textContent = `Питання ${this.step + 1} з ${total}`;
     this.back.hidden = this.step === 0;
-    this.next.textContent = this.step === total - 1 ? 'Отримати кошторис' : 'Далі';
+    this.next.textContent = this.step === total - 1 ? 'Показати вартість' : 'Далі';
   }
 
-  finish() {
+  show() {
+    const a = this.answers();
+    const e = estimate(a);
     this.steps.forEach(s => s.classList.remove('is-on'));
-    $('#quizBar').style.width = '100%';
-    $('#quizCount').textContent = 'Заявку прийнято';
-    $('#quizDone').hidden = false;
     $('.quiz__nav', this.form).hidden = true;
+    $('#quizBar').style.width = '100%';
+    $('#quizCount').textContent = 'Ваш розрахунок';
+    $('#resSum').textContent = `${money(e.from)} – ${money(e.to)} ₴`;
+    $('#resTerm').textContent = `≈ ${e.weeks} ${plural(e.weeks, 'тиждень', 'тижні', 'тижнів')}`;
+    $('#resObj').textContent = `${a.object}, ${a.area} м², ${a.state.toLowerCase()}`;
+    $('#quizLead').hidden = false;
+    $('#quizSent').hidden = true;
+    this.result.hidden = false;
+  }
+
+  send() {
+    const phone = this.form.elements.phone;
+    const ok = phone.value.replace(/\D/g, '').length >= 10;
+    phone.setAttribute('aria-invalid', String(!ok));
+    this.err.textContent = ok ? '' : 'Вкажіть номер телефону, щоб ми надіслали кошторис.';
+    if (!ok) return phone.focus();
+    $('#quizLead').hidden = true;
+    $('#quizSent').hidden = false;
   }
 }
-new Quiz($('#quizForm'));
+const quiz = new Quiz($("#quizForm"));

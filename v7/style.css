@@ -1,0 +1,75 @@
+/* Kabak Stroy — демо 7: світла версія поверх базових стилів v6.
+   Перший екран одразу ставить перше питання розрахунку. */
+:root { --display: "Jost", "Inter Tight", sans-serif; --paper: #f4f5f0; }
+
+body { background: var(--paper); color: var(--ink); --line: rgba(1, 39, 28, .15); --muted: #4a5f55; }
+.sec--dark, .sec--deep, .quiz__card, .foot { --line: rgba(238, 240, 232, .16); --muted: #a3b8ad; color: var(--text); }
+.sec--dark { background: var(--green); }
+.sec--light { background: var(--white); }
+
+/* заголовки: Jost, звичайний регістр, виділення маркером */
+.big, .final__title, .live__h, .tile__t, .q legend, .steps h3, .h7__title {
+  font-family: var(--display); font-weight: 700; text-transform: none; letter-spacing: -.02em; word-spacing: 0;
+}
+.big { font-size: clamp(38px, 5.4vw, 80px); line-height: 1; }
+.tile__t { font-size: 25px; }
+.steps h3 { font-size: 21px; }
+em { font-family: inherit; font-style: normal; font-weight: inherit; background: linear-gradient(transparent 58%, var(--lime) 58%, var(--lime) 92%, transparent 92%); padding: 0 .06em; }
+.sec--dark em, .sec--deep em, .quiz__card em { background: none; color: var(--lime); padding: 0; }
+.sec--lime em { background: linear-gradient(transparent 58%, rgba(1, 39, 28, .14) 58%, rgba(1, 39, 28, .14) 92%, transparent 92%); }
+
+/* шапка */
+.top { background: rgba(244, 245, 240, .92); border-bottom: 1px solid var(--line); }
+.brand { color: var(--green); }
+.brand span { color: var(--ink); }
+.menu a { color: var(--muted); }
+.menu a:hover { color: var(--ink); }
+.burger span { background: var(--ink); }
+.menu.is-open { background: var(--paper); }
+.menu.is-open a { color: var(--ink); }
+
+/* перший екран */
+.h7 { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+.h7__kicker { font-weight: 600; font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+.h7__title { font-size: clamp(50px, 7vw, 108px); line-height: .98; }
+.h7 .hero__lead { margin-top: 24px; color: var(--muted); }
+.h7__pros { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-top: 28px; max-width: 520px; font-weight: 600; }
+.h7__pros li { display: flex; align-items: center; gap: 10px; }
+.h7__pros li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2301271c' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+
+.pick { background: var(--white); border-radius: 26px; padding: clamp(22px, 2.6vw, 34px); box-shadow: 0 30px 70px -30px rgba(1, 39, 28, .35); }
+.pick__title { font: 700 clamp(24px, 2.2vw, 30px)/1.15 var(--display); letter-spacing: -.01em; }
+.pick__q { margin-top: 6px; color: var(--muted); }
+.pick__opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+.pick__opts button { display: grid; gap: 10px; padding: 8px 8px 12px; border: 1.5px solid var(--line); border-radius: 18px; background: none; cursor: pointer; font-weight: 600; font-size: 15px; transition: border-color .2s, transform .2s; }
+.pick__opts button:hover { border-color: var(--green); transform: translateY(-2px); }
+.pick__opts img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.pick__note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+.stats dd { color: var(--ink); }
+.promises.sec--dark { background: var(--paper); color: var(--ink); --line: rgba(1, 39, 28, .15); --muted: #4a5f55; }
+.promises li { background: var(--white); border-color: transparent; }
+
+/* мобільна панель */
+.dock { background: rgba(244, 245, 240, .96); }
+.dock__go { background: var(--green); color: var(--text); }
+
+@media (max-width: 1100px) {
+  .h7 { grid-template-columns: 1fr; }
+  .top__call { border-color: var(--line); }
+}
+@media (max-width: 640px) {
+  .h7 { gap: 22px; }
+  .h7__title { font-size: clamp(46px, 14vw, 60px); }
+  .h7__kicker { margin-bottom: 10px; font-size: 14px; }
+  .h7 .hero__lead { margin-top: 14px; font-size: 16px; }
+  .h7__pros { display: none; }
+  .pick { margin-inline: calc(-1 * var(--gutter) + 8px); border-radius: 22px; padding: 18px; }
+  .pick__opts { gap: 8px; }
+  .pick__opts button { padding: 6px 6px 10px; font-size: 14px; border-radius: 14px; }
+  .pick__opts img { border-radius: 10px; }
+}
+
+/* етапи на білому тлі */
+.steps li { background: var(--paper); }
+.steps li:last-child { background: var(--green); --muted: #a3b8ad; }
