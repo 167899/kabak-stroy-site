@@ -37,7 +37,7 @@ document.querySelectorAll('[data-count]').forEach(el => {
   const target = +el.dataset.count;
   const t0 = performance.now();
   const step = now => {
-    const p = Math.min((now - t0) / 1400, 1);
+    const p = Math.min(Math.max((now - t0) / 1400, 0), 1);
     el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
     if (p < 1) requestAnimationFrame(step);
   };
