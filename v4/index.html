@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kabak Stroy — ремонт квартир у новобудовах Одеси під ключ</title>
+  <meta name="description" content="Ремонт і будівництво під ключ в Одесі. Понад 10 років досвіду, 900+ об'єктів, 15 000 м². Безкоштовна консультація та прорахунок, фіксовані ціни в договорі, гарантія 3 роки.">
+  <meta property="og:title" content="Kabak Stroy — ремонт квартир під ключ в Одесі">
+  <meta property="og:description" content="10+ років досвіду, 900+ об'єктів. Безкоштовна консультація та прорахунок.">
+  <meta property="og:image" content="../img/logo-instagram.jpg">
+  <link rel="icon" href="../img/logo-instagram.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../css/mobile.css">
+<link rel="stylesheet" href="../css/motion.css">
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a href="#top" class="logo" aria-label="Kabak Stroy">
+      <svg class="logo__mark" aria-hidden="true" viewBox="0 0 104 64" fill="none">
+  
+  <g stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+    <path d="M6 60V4h22v22"/>
+    <path d="M10 37l13-12 11 10"/>
+    <path d="M13 34v24h10"/>
+    <path d="M27 33l13-12 14 13"/>
+    <path d="M31 30v28h21V32"/>
+    <path d="M62 12v48"/>
+  </g>
+  <g fill="currentColor">
+    <rect x="38.5" y="35" width="4" height="4"/><rect x="43.5" y="35" width="4" height="4"/>
+    <rect x="38.5" y="40" width="4" height="4"/><rect x="43.5" y="40" width="4" height="4"/>
+    <text x="68" y="47" font-family="Unbounded, sans-serif" font-size="24" font-weight="500" letter-spacing="1">KS</text>
+  </g>
+</svg>
+
+      <span class="logo__word"><b>Kabak Stroy</b><small>Construction company</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#services">Послуги</a>
+      <a href="#portfolio">Роботи</a>
+      <a href="#calc">Вартість</a>
+      <a href="#process">Як працюємо</a>
+      <a href="#about">Про нас</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="header__actions">
+      <a href="tel:+380972730299" class="header__phone">+380 97 273 02 99</a>
+      <a href="#contacts" class="btn btn--accent btn--sm">Безкоштовний прорахунок</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow"><span class="dot"></span>Одеса · ремонт · будівництво · фасад</p>
+      <h1 class="hero__title">Ремонт квартири в новобудові — <em>від бетону до ключів</em></h1>
+      <p class="hero__lead">Реалізуємо будь-який проєкт під ключ: від розрахунку і договору з фіксованими цінами до здачі об'єкта з гарантією 3 роки. Комплектацію, закупівлю та доставку матеріалів беремо на себе.</p>
+      <div class="hero__cta">
+        <a href="#calc" class="btn btn--accent">Розрахувати вартість</a>
+        <a href="https://ig.me/m/kabak_stroy_" target="_blank" rel="noopener" class="btn btn--ghost">Написати в Direct</a>
+      </div>
+      <ul class="hero__stats">
+        <li><strong data-count="10">10</strong><span>+ років<br>на ринку</span></li>
+        <li><strong data-count="900">900</strong><span>+ виконаних<br>об'єктів</span></li>
+        <li><strong data-count="15">15</strong><span>тис. м²<br>відремонтовано</span></li>
+      </ul>
+    </div>
+    <div class="hero__media">
+      <img src="../img/kitchen-1.jpg" alt="Кухня-вітальня в новобудові, дизайн-проєкт" class="hero__img">
+      <div class="hero__badge">
+        <span class="hero__badge-icon">3</span>
+        <div><b>Гарантія 3 роки</b><small>на всі виконані роботи</small></div>
+      </div>
+      <img src="../img/bath-1.jpg" alt="Санвузол" class="hero__img-small">
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Ремонт під ключ</span><span>Новобудови</span><span>Авторський дизайн</span><span>Приватні будинки</span><span>Фасадні роботи</span><span>Машинна штукатурка</span><span>Комерційні приміщення</span><span>Гарантія 3 роки</span><span>Ремонт під ключ</span><span>Новобудови</span><span>Авторський дизайн</span><span>Приватні будинки</span><span>Фасадні роботи</span><span>Машинна штукатурка</span><span>Комерційні приміщення</span><span>Гарантія 3 роки</span></div></div>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="strip">
+  <div class="container strip__inner">
+    <div><b>Фіксовані ціни</b><span>терміни й вартість — в офіційному договорі</span></div>
+    <div><b>Оплата частинами</b><span>поетапно, за виконаний етап</span></div>
+    <div><b>Фото- та відеозвіти</b><span>контроль без поїздок на об'єкт</span></div>
+    <div><b>Гарантія 3 роки</b><span>на прийнятий об'єкт</span></div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Послуги</p>
+      <h2 class="section__title">Що ми <em>робимо</em></h2>
+      <p class="section__sub">Будівництво та ремонт будь-яких приміщень будь-якої складності — від квартири в новобудові до приватного будинку чи комерційного об'єкта.</p>
+    </div>
+
+    <div class="services">
+      <article class="service service--big">
+        <img src="../img/living.jpg" alt="">
+        <div class="service__body">
+          <span class="service__num">01</span>
+          <h3>Ремонт приміщень під ключ</h3>
+          <p>Квартири, будинки, офіси та комерційні приміщення: від чорнових робіт до чистового оздоблення. Контролюємо, щоб результат відповідав задуманому дизайну.</p>
+          <ul class="tags"><li>Чорнові роботи</li><li>Чистові роботи</li><li>Авторський дизайн</li></ul>
+        </div>
+      </article>
+      <article class="service">
+        <img class="service__img" src="../img/site-3.jpg" alt="">
+        <span class="service__num">02</span>
+        <h3>Будівництво приватних будинків</h3>
+        <p>Від фундаменту й каркаса до готового будинку. Понад 50 побудованих приміщень.</p>
+      </article>
+      <article class="service">
+        <img class="service__img" src="../img/site-2.jpg" alt="">
+        <span class="service__num">03</span>
+        <h3>Комерційні приміщення</h3>
+        <p>Будівництво та ремонт цехів, офісів і закладів — наприклад, цех у ЖК «Континент».</p>
+      </article>
+      <article class="service">
+        <img class="service__img" src="../img/stone-texture.jpg" alt="">
+        <span class="service__num">04</span>
+        <h3>Фасадні роботи</h3>
+        <p>Утеплення та оздоблення фасадів, ремонт балконів і усунення протікань.</p>
+      </article>
+      <article class="service">
+        <img class="service__img" src="../img/site-1.jpg" alt="">
+        <span class="service__num">05</span>
+        <h3>Машинна штукатурка</h3>
+        <p>Рівні стіни швидко та без зайвого бруду — механізоване нанесення штукатурки.</p>
+      </article>
+      <article class="service">
+        <img class="service__img" src="../img/hall.jpg" alt="">
+        <span class="service__num">06</span>
+        <h3>Комплектація об'єкта</h3>
+        <p>Графік, закупівля за кошторисом, доставка і зберігання матеріалів. Консультуємо щодо дизайн-проєкту, меблів та обладнання.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="section section--dark" id="portfolio">
+  <div class="container">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow eyebrow--light">Портфоліо</p>
+        <h2 class="section__title">Квартира в ЖК <em>«47 Жемчужина»</em></h2>
+      </div>
+      <p class="section__sub">Дизайн-проєкт квартири: 1 секція, 12 поверх. Світла палітра, натуральне дерево, камінь і лінійне освітлення.</p>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <a href="../img/kitchen-1.jpg" class="gallery__item g-wide"><img src="../img/kitchen-1.jpg" alt="Кухня-вітальня"><span>Кухня-вітальня</span></a>
+      <a href="../img/bath-1.jpg" class="gallery__item g-tall"><img src="../img/bath-1.jpg" alt="Санвузол"><span>Санвузол</span></a>
+      <a href="../img/bedroom-1.jpg" class="gallery__item"><img src="../img/bedroom-1.jpg" alt="Спальня"><span>Спальня</span></a>
+      <a href="../img/kitchen-3.jpg" class="gallery__item"><img src="../img/kitchen-3.jpg" alt="Вітальня"><span>Вітальня</span></a>
+      <a href="../img/hall.jpg" class="gallery__item g-tall"><img src="../img/hall.jpg" alt="Передпокій"><span>Передпокій</span></a>
+      <a href="../img/kitchen-2.jpg" class="gallery__item g-wide"><img src="../img/kitchen-2.jpg" alt="Кухня"><span>Кухонний острів</span></a>
+      <a href="../img/dining.jpg" class="gallery__item g-tall"><img src="../img/dining.jpg" alt="Обідня зона"><span>Обідня зона</span></a>
+      <a href="../img/bedroom-2.jpg" class="gallery__item"><img src="../img/bedroom-2.jpg" alt="Спальня"><span>Спальня</span></a>
+      <a href="../img/bath-2.jpg" class="gallery__item"><img src="../img/bath-2.jpg" alt="Душова"><span>Душова</span></a>
+      <a href="../img/living.jpg" class="gallery__item g-wide"><img src="../img/living.jpg" alt="Кухня-вітальня з островом"><span>Кухня-вітальня</span></a>
+    </div>
+
+    <div class="onsite">
+      <h3 class="onsite__title">Об'єкти <em>в роботі</em></h3>
+      <div class="onsite__grid">
+        <figure><img src="../img/site-1.jpg" alt="Коридор після чистового ремонту"><figcaption>Чистове оздоблення: молдинги, паркет «ялинка»</figcaption></figure>
+        <figure><img src="../img/site-2.jpg" alt="Комерційний об'єкт у роботі"><figcaption>Комерційний об'єкт: інженерні мережі</figcaption></figure>
+        <figure><img src="../img/site-3.jpg" alt="Реконструкція старого фонду"><figcaption>Реконструкція в старому фонді</figcaption></figure>
+        <figure><img src="../img/stone.jpg" alt="Монолітний камінь Siena Onyx"><figcaption>Матеріали: монолітний камінь Siena Onyx</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="section" id="calc">
+  <div class="container calc">
+    <div class="calc__intro">
+      <p class="eyebrow">Калькулятор</p>
+      <h2 class="section__title">Скільки коштує <em>ваш</em> ремонт?</h2>
+      <p class="section__sub">Попередній розрахунок за 30 секунд. Точний — після виїзду на об'єкт: детальний розрахунок вартості й термінів, а також список матеріалів з актуальними цінами. Консультація та прорахунок — безкоштовно.</p>
+      <ul class="checks">
+        <li>Фіксовані ціни в офіційному договорі</li>
+        <li>Список матеріалів з актуальними цінами</li>
+        <li>Оплата поетапно, частинами</li>
+      </ul>
+    </div>
+
+    <form class="calc__card" id="calcForm" onsubmit="return false">
+      <label class="field">
+        <span>Площа приміщення, м²</span>
+        <div class="range">
+          <input type="range" min="20" max="200" value="55" id="area">
+          <output id="areaOut">55</output>
+        </div>
+      </label>
+
+      <fieldset class="field">
+        <span>Тип ремонту</span>
+        <div class="seg">
+          <label><input type="radio" name="pack" value="1" checked><b>Базовий</b><small>якісно і практично</small></label>
+          <label><input type="radio" name="pack" value="2"><b>Комфорт</b><small>найпопулярніший</small></label>
+          <label><input type="radio" name="pack" value="3"><b>Дизайнерський</b><small>за дизайн-проєктом</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <span>Додатково</span>
+        <div class="opts">
+          <label><input type="checkbox" id="optDesign"> Дизайн-проєкт</label>
+          <label><input type="checkbox" id="optBath"> Другий санвузол</label>
+          <label><input type="checkbox" id="optMat"> Чистові матеріали</label>
+        </div>
+      </fieldset>
+
+      <div class="calc__result">
+        <div>
+          <small>Орієнтовна вартість</small>
+          <strong id="total">—</strong>
+          <small id="term">Термін: —</small>
+        </div>
+        <a href="#contacts" class="btn btn--accent">Отримати точний кошторис</a>
+      </div>
+      <p class="calc__note">* Демо-тарифи. Фінальні ціни узгоджуються з компанією.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section section--soft" id="process">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Як ми працюємо</p>
+      <h2 class="section__title">Від заявки до <em>здачі об'єкта</em></h2>
+      <p class="section__sub">Кожен етап прозорий: ви знаєте, що, коли і за скільки буде зроблено.</p>
+    </div>
+    <ol class="steps">
+      <li><span>01</span><h3>Старт</h3><p>Залишаєте заявку в Direct або телефонуєте за номером +380 97 273 02 99.</p></li>
+      <li><span>02</span><h3>Виїзд і розрахунок</h3><p>Виїжджаємо на об'єкт, робимо детальний розрахунок вартості та термінів, надаємо список матеріалів з актуальними цінами.</p></li>
+      <li><span>03</span><h3>Договір</h3><p>Затверджуємо умови й підписуємо офіційний договір з термінами та фіксованими цінами. Оплата — поетапно, частинами.</p></li>
+      <li><span>04</span><h3>Комплектація</h3><p>Складаємо графік, закуповуємо матеріали за кошторисом, доставляємо на об'єкт і організовуємо зберігання.</p></li>
+      <li><span>05</span><h3>Роботи з авторським дизайном</h3><p>Контролюємо реалізацію проєкту в задуманому вигляді. Надсилаємо фото- та відеозвіти.</p></li>
+      <li><span>06</span><h3>Здача об'єкта</h3><p>Здавання-приймання готового об'єкта з гарантією 3 роки.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container about">
+    <div class="about__media">
+      <img src="../img/founder.jpg" alt="Команда Kabak Stroy">
+      <div class="about__quote">«Якщо кожен робитиме в цьому житті щось хороше, що він дуже любить, у світі не залишиться місця для поганого»<small>— команда Kabak Stroy</small></div>
+    </div>
+    <div class="about__text">
+      <p class="eyebrow">Про компанію</p>
+      <h2 class="section__title">Kabak Stroy — <em>понад 10 років</em> у будівельному бізнесі</h2>
+      <p>Будуємо та ремонтуємо приміщення будь-якого призначення і будь-якої складності: квартири, приватні будинки, комерційні об'єкти, фасади. Наші готові об'єкти ви бачите в Одесі щодня.</p>
+      <p>Якщо коротко — ми команда ідеалістів. З усіма клієнтами вибудовуємо довірчі стосунки, уважно ставимося до їхніх потреб і цінуємо думку співробітників, клієнтів та партнерів. В основі нашої роботи — взаємна повага, відданість і відповідальність.</p>
+      <div class="about__nums">
+        <div><strong>10+</strong><span>років досвіду</span></div>
+        <div><strong>15 000</strong><span>м² відремонтовано</span></div>
+        <div><strong>50+</strong><span>побудованих приміщень</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section__head section__head--row">
+      <div>
+      <p class="eyebrow">Відгуки</p>
+      <h2 class="section__title">Відгуки <em>клієнтів</em></h2>
+      <p class="section__sub">Демо: приклади відгуків для макета — замінимо на реальні відгуки клієнтів Kabak Stroy.</p>
+    </div>
+      <div class="reviews__nav"><button type="button" class="reviews__btn" data-dir="-1" aria-label="Попередній відгук">←</button><button type="button" class="reviews__btn" data-dir="1" aria-label="Наступний відгук">→</button></div>
+    </div>
+    <div class="reviews__grid" id="reviewsTrack">
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«Робили ремонт «від бетону». Кошторис погодили одразу, і він не змінився до кінця. Щотижня отримувала фото та відео з об'єкта — жодного разу не довелося їхати перевіряти.»</p>
+        <footer><span class="review__ava">О</span><div><b>Олена</b><small>2-кімнатна квартира, 64 м², новобудова</small></div></footer>
+      </article>
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«Сподобалось, що закупівлю матеріалів взяли на себе: склали список з цінами, все привезли і зберігали. Плитку великого формату поклали ідеально рівно.»</p>
+        <footer><span class="review__ava">А</span><div><b>Андрій</b><small>Санвузол і кухня під ключ</small></div></footer>
+      </article>
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«Ми жили в іншому місті, тож весь ремонт контролювали дистанційно. Терміни з договору дотримали, оплачували поетапно. Здали квартиру чисту, з гарантією.»</p>
+        <footer><span class="review__ava">І</span><div><b>Ірина та Максим</b><small>3-кімнатна квартира, 92 м²</small></div></footer>
+      </article>
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«Звернулася з невеликим бюджетом — допомогли розставити пріоритети і нічого не нав'язували. Стіни після машинної штукатурки рівні, шпалери лягли без жодної хвилі.»</p>
+        <footer><span class="review__ava">Н</span><div><b>Наталія</b><small>Однокімнатна квартира, 41 м²</small></div></footer>
+      </article>
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«Робили оздоблення будинку та фасад. Бригада працювала акуратно, сміття вивозили регулярно. Що важливо — завжди на зв'язку, відповідали на будь-які питання.»</p>
+        <footer><span class="review__ava">С</span><div><b>Сергій</b><small>Приватний будинок, оздоблення</small></div></footer>
+      </article>
+      <article class="review">
+        <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+        <p>«У мене був готовий дизайн-проєкт, і хлопці реалізували його один в один, навіть складні вузли зі світлом. Тепер рекомендую Kabak Stroy друзям.»</p>
+        <footer><span class="review__ava">В</span><div><b>Вікторія</b><small>Квартира за дизайн-проєктом, 78 м²</small></div></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="section section--soft insta">
+  <div class="container">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Instagram</p>
+        <h2 class="section__title">Поради, процес і результати — <em>в Instagram</em></h2>
+      </div>
+      <a href="https://www.instagram.com/kabak_stroy_/" target="_blank" rel="noopener" class="btn btn--dark">@kabak_stroy_</a>
+    </div>
+    <div class="insta__grid">
+      <a href="https://www.instagram.com/kabak_stroy_/" target="_blank" rel="noopener"><img src="../img/founder.jpg" alt=""><span>Про нас</span></a>
+      <a href="https://www.instagram.com/kabak_stroy_/" target="_blank" rel="noopener"><img src="../img/site-1.jpg" alt=""><span>Результат ✨</span></a>
+      <a href="https://www.instagram.com/kabak_stroy_/" target="_blank" rel="noopener"><img src="../img/site-3.jpg" alt=""><span>Процес</span></a>
+      <a href="https://www.instagram.com/kabak_stroy_/" target="_blank" rel="noopener"><img src="../img/stone.jpg" alt=""><span>Поради 🛠️</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container faq">
+    <div>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="section__title">Часті <em>запитання</em></h2>
+      <p class="section__sub">Не знайшли відповідь? Напишіть нам — проконсультуємо безкоштовно.</p>
+    </div>
+    <div class="faq__list">
+      <details open><summary>Скільки коштує консультація та прорахунок?</summary><p>Безкоштовно. Виїжджаємо на об'єкт, робимо детальний розрахунок вартості й термінів і надаємо список необхідних матеріалів з актуальними цінами.</p></details>
+      <details><summary>Скільки триває ремонт?</summary><p>Залежить від площі та складності. Точні терміни розраховуємо після виїзду на об'єкт і фіксуємо в договорі разом із графіком робіт.</p></details>
+      <details><summary>Чи може змінитися ціна в процесі?</summary><p>Ні. Ми підписуємо офіційний договір з термінами та фіксованими цінами.</p></details>
+      <details><summary>Як відбувається оплата?</summary><p>Для зручності оплата проходить поетапно, частинами.</p></details>
+      <details><summary>Хто займається закупівлею матеріалів?</summary><p>Ми: складаємо графік, організовуємо закупівлі та поставки за кошторисом, доставляємо на об'єкт і організовуємо зберігання. Також консультуємо щодо дизайн-проєкту, матеріалів, меблів і обладнання.</p></details>
+      <details><summary>Чи можна контролювати ремонт дистанційно?</summary><p>Так. Ми організовуємо фото- та відеозвіти з об'єкта, тож ви бачите хід робіт, де б не були.</p></details>
+      <details><summary>Яка гарантія на роботи?</summary><p>Здаємо об'єкт з гарантією 3 роки.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section--dark contact" id="contacts">
+  <div class="container contact__grid">
+    <div>
+      <p class="eyebrow eyebrow--light">Контакти</p>
+      <h2 class="section__title"><em>Безкоштовна</em> консультація та прорахунок</h2>
+      <p class="section__sub">Зателефонуйте, напишіть у Direct або залиште заявку — домовимося про виїзд на об'єкт.</p>
+      <ul class="contact__list">
+        <li><small>Телефон</small><a href="tel:+380972730299">+380 97 273 02 99</a></li>
+        <li><small>Місто</small><span>Одеса та область</span></li>
+        <li><small>Instagram Direct</small><a href="https://ig.me/m/kabak_stroy_" target="_blank" rel="noopener">@kabak_stroy_</a></li>
+      </ul>
+      <div class="socials">
+        <a href="https://www.instagram.com/kabak_stroy_/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/share/1E8A9ryoxh/" target="_blank" rel="noopener">Facebook</a>
+        <a href="viber://chat?number=%2B380972730299">Viber</a>
+        <a href="https://t.me/+380972730299" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <form class="lead" id="leadForm">
+      <h3>Заявка на <em>прорахунок</em></h3>
+      <label><span>Ваше ім'я</span><input type="text" name="name" placeholder="Олександр" required></label>
+      <label><span>Телефон</span><input type="tel" name="phone" placeholder="+38 (0__) ___-__-__" required></label>
+      <label><span>Об'єкт / адреса</span><input type="text" name="address" placeholder="Наприклад, ЖК «Континент»"></label>
+      <label><span>Площа, м²</span><input type="number" name="area" placeholder="55" min="1"></label>
+      <button class="btn btn--accent btn--full" type="submit">Надіслати заявку</button>
+      <p class="lead__note">Натискаючи кнопку, ви погоджуєтеся на обробку персональних даних.</p>
+      <div class="lead__ok" id="leadOk">✓ Дякуємо! Ми зв'яжемося з вами найближчим часом.<small>(демо: заявка нікуди не надсилається)</small></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#top" class="logo" aria-label="Kabak Stroy"><svg class="logo__mark" aria-hidden="true" viewBox="0 0 104 64" fill="none">
+  
+  <g stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+    <path d="M6 60V4h22v22"/>
+    <path d="M10 37l13-12 11 10"/>
+    <path d="M13 34v24h10"/>
+    <path d="M27 33l13-12 14 13"/>
+    <path d="M31 30v28h21V32"/>
+    <path d="M62 12v48"/>
+  </g>
+  <g fill="currentColor">
+    <rect x="38.5" y="35" width="4" height="4"/><rect x="43.5" y="35" width="4" height="4"/>
+    <rect x="38.5" y="40" width="4" height="4"/><rect x="43.5" y="40" width="4" height="4"/>
+    <text x="68" y="47" font-family="Unbounded, sans-serif" font-size="24" font-weight="500" letter-spacing="1">KS</text>
+  </g>
+</svg>
+<span class="logo__word"><b>Kabak Stroy</b><small>Construction company</small></span></a>
+    <p>Ремонт · Будівництво · Фасад · Одеса 🇺🇦<br><a href="tel:+380972730299">+380 97 273 02 99</a></p>
+    <p class="footer__copy">© 2026 Kabak Stroy. Демо-версія 4 · <a href="../">версія 1</a> · <a href="../v2/">версія 2</a> · <a href="../v3/">версія 3</a></p>
+  </div>
+</footer>
+
+<a href="#contacts" class="fab" aria-label="Залишити заявку">Прорахунок 0 ₴</a>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox__close" aria-label="Закрити">×</button>
+  <button class="lightbox__nav lightbox__prev" aria-label="Назад">‹</button>
+  <img alt="">
+  <button class="lightbox__nav lightbox__next" aria-label="Далі">›</button>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/motion.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>
