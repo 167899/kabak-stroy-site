@@ -342,3 +342,11 @@ h1, h2, h3, strong, output { font-variant-numeric: lining-nums proportional-nums
 .reviews__btn:hover { background: var(--dark); color: #e6d39b; border-color: var(--dark); }
 .review__stars { color: #e3ae36; text-shadow: none; }
 .reviews__grid { cursor: grab; user-select: none; }
+
+/* блок «Про нас»: цитата под фото, кадр по лицу */
+.about__media img { object-position: 58% 62%; }
+.about__quote { position: static; margin-top: 12px; left: auto; right: auto; bottom: auto; }
+@media (max-width: 600px) { .about__media img { aspect-ratio: 1 / 1; object-position: 58% 60%; } }
+
+/* карусели: только горизонтальная прокрутка, без «езды» вверх-вниз */
+.reviews__grid { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; padding-top: 6px; padding-bottom: 6px; }

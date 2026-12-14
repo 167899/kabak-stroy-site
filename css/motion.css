@@ -1,0 +1,73 @@
+/* Kabak Stroy — анимации для версий 2 и 3. Классы ставит js/motion.js (html.motion). */
+
+/* --- слова в заголовках выезжают снизу --- */
+.motion .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.motion .w > span { display: inline-block; transform: translateY(105%); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.motion.loaded .hero__title .w > span,
+.motion .in .w > span { transform: none; }
+
+/* --- первый экран: каскад после загрузки --- */
+.motion .hero .eyebrow, .motion .hero__lead, .motion .hero__cta, .motion .hero__stats, .motion .hero__badge {
+  opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.motion.loaded .hero .eyebrow { opacity: 1; transform: none; transition-delay: .05s; }
+.motion.loaded .hero__lead { opacity: 1; transform: none; transition-delay: .45s; }
+.motion.loaded .hero__cta { opacity: 1; transform: none; transition-delay: .6s; }
+.motion.loaded .hero__stats { opacity: 1; transform: none; transition-delay: .75s; }
+.motion.loaded .hero__badge { opacity: 1; transform: none; transition-delay: 1s; }
+.motion .hero__media { clip-path: inset(0 0 0 0); }
+
+/* --- фото открываются «шторкой» (клипуем картинку, а не контейнер — иначе IntersectionObserver его не видит) --- */
+.motion .gallery__item.reveal, .motion .about__media.reveal, .motion .insta__grid a.reveal { opacity: 1; transform: none; }
+.motion .gallery__item.reveal img, .motion .about__media.reveal img, .motion .insta__grid a.reveal img {
+  clip-path: inset(100% 0 0 0); transform: scale(1.15);
+  transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1), transform 1.6s cubic-bezier(.2, .8, .2, 1), filter .5s; transition-delay: inherit; }
+.motion .gallery__item.reveal.in img, .motion .about__media.reveal.in img, .motion .insta__grid a.reveal.in img { clip-path: inset(0 0 0 0); transform: scale(1); }
+.motion .gallery__item.reveal.in:hover img { transform: scale(1.05); }
+
+/* --- параллакс --- */
+.motion .service--big img { transform: translateY(var(--py, 0)) scale(1.12); transition: transform .2s linear; }
+.motion .service--big:hover img { transform: translateY(var(--py, 0)) scale(1.16); }
+
+/* --- наклон карточек и блик за курсором --- */
+.motion .service:not(.service--big), .motion .review, .motion .steps li {
+  transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)); transition: transform .35s ease, background .4s, border-color .4s, box-shadow .4s, opacity 1s; }
+.motion .service:not(.service--big).reveal:not(.in), .motion .review.reveal:not(.in), .motion .steps li.reveal:not(.in) { transform: translateY(28px); }
+.motion .service:not(.service--big)::after, .motion .review::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%); }
+.motion .review { position: relative; }
+.motion .service:hover::after, .motion .review:hover::after { opacity: 1; }
+
+/* --- кнопки: блик пробегает при наведении --- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); transform: translateX(-120%); }
+.btn:hover::before { transform: translateX(120%); transition: transform .8s ease; }
+.btn--accent { animation: pulse 3.2s ease-in-out 2s infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); } 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 18%, transparent); } }
+.btn--accent:hover { animation: none; }
+
+/* --- бегущая строка --- */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 22px 0; user-select: none; }
+.marquee__track { display: flex; width: max-content; gap: 44px; animation: marquee 38s linear infinite; }
+.marquee span { display: inline-flex; align-items: center; gap: 44px; font-family: var(--head); font-size: clamp(22px, 3vw, 40px); font-weight: 400; letter-spacing: -.03em; white-space: nowrap; color: var(--text); }
+.marquee span::after { content: "✦"; font-size: .55em; color: var(--accent); }
+.marquee span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--text-2); }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* --- полоса прогресса --- */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* --- «дыхание» значка гарантии и точек --- */
+.motion .eyebrow::before { animation: blink 2.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; transform: scale(.7); } }
+
+@media (max-width: 600px) {
+  .marquee { padding: 16px 0; }
+  .marquee__track, .marquee span { gap: 26px; }
+  .marquee span { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track, .btn--accent, .eyebrow::before { animation: none; }
+}
