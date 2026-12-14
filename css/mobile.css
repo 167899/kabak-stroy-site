@@ -1,0 +1,136 @@
+/* Kabak Stroy — общая мобильная раскладка для версий 2 и 3 (до 600px).
+   Использует переменные темы (--bg, --text, --line, --accent…), поэтому одна на обе версии. */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .container { width: calc(100% - 32px); }
+
+  /* --- шапка: кнопка звонка вместо скрытого телефона --- */
+  .header__inner { height: 64px; }
+  .logo__mark { height: 28px; }
+  .header__actions { gap: 8px; }
+  .header__phone { display: grid !important; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); font-size: 0; color: var(--text); }
+  .header__phone::before { content: "☎"; font-size: 19px; line-height: 1; }
+  .nav { inset: 64px 12px auto; }
+
+  /* --- первый экран: фото карточкой сверху, текст под ним --- */
+  .hero { min-height: 0; padding: 76px 0 8px; display: block; }
+  .hero__grid { display: flex; flex-direction: column; gap: 22px; }
+  .hero__media { position: relative; inset: auto; z-index: 0; order: -1; height: 300px; border-radius: 22px; overflow: hidden; }
+  .hero__media::after { background: linear-gradient(0deg, rgba(0,0,0,.35), transparent 45%); }
+  .hero__badge { display: flex !important; left: 12px; right: auto; bottom: 12px; padding: 8px 14px 8px 8px; gap: 10px; border-radius: 14px; }
+  .hero__badge-icon { width: 34px; height: 34px; font-size: 16px; border-radius: 9px; }
+  .hero__badge b { font-size: 13px; }
+  .hero__badge small { display: none; }
+  .hero .eyebrow { margin-bottom: 14px; font-size: 12px; }
+  .hero__title { font-size: 36px; line-height: 1.04; letter-spacing: -.04em; }
+  .hero__lead { margin-top: 14px; font-size: 15px; line-height: 1.55; }
+  .hero__cta { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero__cta .btn { height: 50px; padding: 0 12px; font-size: 14px; }
+  .hero__cta .btn::after { display: none; }
+  .hero__stats { margin-top: 26px; grid-template-columns: repeat(3, 1fr); }
+  .hero__stats li { flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 8px 0 0; margin-right: 10px; }
+  .hero__stats li:last-child { margin-right: 0; }
+  .hero__stats strong { font-size: 30px; }
+  .hero__stats span { font-size: 11.5px; }
+
+  /* --- преимущества: компактная сетка 2×2 --- */
+  .strip { border: 0; padding: 24px 0 0; background: transparent; }
+  .strip__inner { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .strip__inner div, .strip__inner div + div { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .strip__inner div:nth-child(even) { border-left: 1px solid var(--line); }
+  .strip b { font-size: 14px; }
+  .strip span { font-size: 12px; line-height: 1.4; }
+
+  /* --- секции плотнее --- */
+  .section { padding: 64px 0; }
+  .section__head { margin-bottom: 28px; }
+  .section__head--row { gap: 18px; }
+  .section__title { font-size: 31px; line-height: 1.08; }
+  .section__sub { margin-top: 12px; font-size: 15px; }
+  .eyebrow { margin-bottom: 14px; font-size: 12px; }
+
+  /* --- горизонтальные карусели вместо длинных столбиков --- */
+  .services, .gallery, .onsite__grid, .insta__grid {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; grid-template-rows: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -16px; padding: 0 16px 4px; scroll-padding-inline: 16px; gap: 10px;
+  }
+  .services::-webkit-scrollbar, .gallery::-webkit-scrollbar, .onsite__grid::-webkit-scrollbar, .insta__grid::-webkit-scrollbar { display: none; }
+  .services > *, .gallery > *, .onsite__grid > *, .insta__grid > * { scroll-snap-align: start; }
+
+  .services { grid-auto-columns: 78%; }
+  .service { padding: 22px; min-height: 220px; display: flex; flex-direction: column; }
+  .service h3 { font-size: 21px; margin: auto 0 8px; padding-top: 28px; }
+  .service p { font-size: 14px; }
+  .service--big { grid-column: auto; grid-row: auto; min-height: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; }
+  .service--big::before { display: none; }
+  .service--big img { position: relative; inset: auto; height: 150px; flex: none; }
+  .service--big .service__body { padding: 16px 20px 20px; }
+  .service--big h3 { font-size: 21px; padding-top: 0; margin: 4px 0 0; }
+  .service--big p { display: none; }
+  .service--big .tags { margin-top: 12px; gap: 6px; }
+  .service--big .tags li { font-size: 12px; padding: 5px 10px; }
+
+  .gallery { grid-auto-columns: 82%; grid-auto-rows: 380px; }
+  .g-wide, .g-tall { grid-column: auto; grid-row: auto; }
+  .gallery__item span { opacity: 1; transform: none; }
+  .onsite { margin-top: 48px; }
+  .onsite__title { font-size: 22px; margin-bottom: 16px; }
+  .onsite__grid { grid-auto-columns: 62%; }
+  .insta__grid { grid-auto-columns: 62%; }
+
+  /* подсказка «листайте» под каруселями */
+  .services::after, .gallery::after { content: ""; width: 1px; }
+  #services .section__head::after, #portfolio .section__head::after { content: "Гортайте →"; display: block; margin-top: 14px; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+
+  /* --- калькулятор --- */
+  .calc { gap: 28px; }
+  .checks { margin-top: 20px; }
+  .checks li { padding: 12px 0 12px 26px; font-size: 14px; }
+  .calc__card { padding: 20px; gap: 22px; border-radius: 18px; }
+  .seg { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg label { padding: 12px 8px; text-align: center; }
+  .seg b { font-size: 13px; }
+  .seg small { display: none; }
+  .opts label { padding: 8px 12px; font-size: 13px; }
+  .calc__result { flex-direction: column; align-items: stretch; }
+  .calc__result strong { font-size: 36px; }
+  .calc__result .btn { width: 100%; }
+
+  /* --- этапы: компактная лента с номером слева --- */
+  .steps { grid-template-columns: 1fr; border: 0; background: transparent; border-radius: 0; gap: 0; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 18px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent !important; backdrop-filter: none; }
+  .steps li span { grid-row: span 2; align-self: start; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+  .steps h3 { margin: 6px 0 4px; font-size: 18px; }
+  .steps p { font-size: 14px; }
+
+  /* --- о компании --- */
+  .about { gap: 28px; }
+  .about__media img { aspect-ratio: 4 / 3.4; }
+  .about__quote { padding: 14px 16px; font-size: 13px; left: 10px; right: 10px; bottom: 10px; }
+  .about__text > p:not(.eyebrow) { font-size: 15px; margin-top: 14px; }
+  .about__nums { margin-top: 28px; }
+  .about__nums strong { font-size: 26px; }
+  .about__nums span { font-size: 12px; }
+
+  /* --- отзывы --- */
+  .reviews__grid { margin-inline: -16px; padding: 0 16px 4px; scroll-padding-inline: 16px; grid-auto-columns: 86%; }
+  .review { padding: 22px; gap: 14px; }
+  .review p { font-size: 14.5px; }
+  .reviews__btn { width: 44px; height: 44px; }
+
+  /* --- FAQ и контакты --- */
+  .faq { gap: 24px; }
+  .faq summary { font-size: 16px; padding: 18px 48px 18px 0; }
+  .faq summary::after { width: 32px; height: 32px; }
+  .faq details p { padding: 0 0 18px; font-size: 14px; }
+  .contact__grid { gap: 32px; }
+  .contact__list { margin-top: 24px; }
+  .contact__list li { flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 0; }
+  .contact__list a, .contact__list span { font-size: 16px; }
+  .lead { padding: 22px; }
+  .lead h3 { font-size: 22px; }
+
+  .footer__inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .fab { right: 12px; bottom: 12px; height: 46px; }
+}
