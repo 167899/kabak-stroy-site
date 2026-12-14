@@ -370,3 +370,4 @@ h1, h2, h3, strong, output { font-variant-numeric: lining-nums; }
 @media (max-width: 600px) { .reviews__grid { grid-auto-columns: 88%; gap: 12px; } }
 .reviews__btn { border: 1px solid var(--line-2); color: var(--text); background: #fff; }
 .reviews__btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.reviews__grid { cursor: grab; user-select: none; }

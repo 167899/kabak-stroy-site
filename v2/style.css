@@ -351,3 +351,4 @@ body { background:
 @media (max-width: 600px) { .reviews__grid { grid-auto-columns: 88%; gap: 12px; } }
 .reviews__btn { border: 1px solid var(--line-2); color: var(--text); backdrop-filter: blur(10px); }
 .reviews__btn:hover { background: var(--text); color: var(--bg); }
+.reviews__grid { cursor: grab; user-select: none; }

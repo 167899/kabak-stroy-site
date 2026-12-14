@@ -111,4 +111,31 @@ if (track) {
   let auto = setInterval(() => go(1), 6000);
   track.addEventListener('pointerenter', () => clearInterval(auto));
   track.addEventListener('pointerleave', () => { clearInterval(auto); auto = setInterval(() => go(1), 6000); });
+
+  // перетаскивание мышкой
+  let drag = null;
+  track.addEventListener('mousedown', e => {
+    drag = { x: e.pageX, left: track.scrollLeft, moved: false };
+    track.style.scrollSnapType = 'none'; track.style.scrollBehavior = 'auto'; track.style.cursor = 'grabbing';
+  });
+  addEventListener('mousemove', e => {
+    if (!drag) return;
+    const dx = e.pageX - drag.x;
+    drag.dx = dx;
+    if (Math.abs(dx) > 3) drag.moved = true;
+    track.scrollLeft = drag.left - dx;
+  });
+  addEventListener('mouseup', () => {
+    if (!drag) return;
+    const dx = drag.dx || 0;
+    drag = null; track.style.cursor = '';
+    const card = track.querySelector('.review');
+    const stepW = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    track.style.scrollBehavior = '';
+    const pos = track.scrollLeft / stepW;
+    const idx = Math.abs(dx) > 50 ? (dx < 0 ? Math.ceil(pos) : Math.floor(pos)) : Math.round(pos);
+    track.scrollTo({ left: idx * stepW });
+    setTimeout(() => (track.style.scrollSnapType = ''), 500);
+  });
+  track.addEventListener('dragstart', e => e.preventDefault());
 }

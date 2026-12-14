@@ -341,3 +341,4 @@ h1, h2, h3, strong, output { font-variant-numeric: lining-nums proportional-nums
 .reviews__btn { border: 1px solid var(--line); color: var(--ink); }
 .reviews__btn:hover { background: var(--dark); color: #e6d39b; border-color: var(--dark); }
 .review__stars { color: #e3ae36; text-shadow: none; }
+.reviews__grid { cursor: grab; user-select: none; }
