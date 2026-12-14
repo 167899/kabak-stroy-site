@@ -318,3 +318,27 @@ h1, h2, h3, strong, output { font-variant-numeric: lining-nums; }
 .lightbox button:hover { background: #fff; color: #111; }
 .footer { background: #fff; }
 .hero__badge-icon { background: var(--accent); color: #fff; }
+
+/* ---------- зелёные акценты ---------- */
+.onsite__title em, .lead h3 em { font-style: normal; color: var(--accent); }
+.hero__stats strong, .about__nums strong, .calc__result strong, .range output { color: var(--accent); }
+.service__num, .strip b::before { color: var(--accent); }
+.strip b { display: flex; align-items: center; gap: 8px; }
+.strip b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.range input { background: linear-gradient(90deg, var(--accent) var(--fill, 20%), var(--line-2) var(--fill, 20%)); height: 3px; }
+.range input::-webkit-slider-thumb { background: var(--accent); box-shadow: 0 0 0 6px rgba(29, 106, 72, .15); }
+.range input::-moz-range-thumb { background: var(--accent); }
+.seg label:has(input:checked) { border-color: var(--accent); background: rgba(29, 106, 72, .06); }
+.seg label:has(input:checked) b { color: var(--accent); }
+.opts label:has(input:checked) { border-color: var(--accent); color: var(--accent); background: rgba(29, 106, 72, .06); }
+.steps li:hover h3 { color: var(--accent); }
+.steps h3 { transition: color .3s; }
+.service:hover h3 { color: var(--accent); }
+.service h3 { transition: color .3s; }
+.faq details[open] summary { color: var(--accent); }
+.faq details[open] summary::after { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lead input:focus { border-color: var(--accent); }
+.contact__list a { color: var(--accent); }
+.socials a:hover { border-color: var(--accent); color: var(--accent); }
+.nav a:hover { color: var(--accent); }
+.checks li::before { box-shadow: 0 0 0 4px rgba(29, 106, 72, .12); }

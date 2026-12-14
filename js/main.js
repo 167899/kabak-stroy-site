@@ -64,6 +64,7 @@ function calc() {
   if (document.getElementById('optDesign').checked) sum += a * DESIGN_PER_M2;
   if (document.getElementById('optBath').checked) sum += EXTRA_BATH;
   areaOut.textContent = a;
+  area.style.setProperty("--fill", ((a - area.min) / (area.max - area.min)) * 100 + "%");
   totalEl.textContent = 'від ' + fmt(sum);
   const months = Math.max(1.5, a / 25 + pack * 0.4);
   termEl.textContent = 'Термін: ~' + (Math.round(months * 2) / 2).toString().replace('.', ',') + ' міс.';
