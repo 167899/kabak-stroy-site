@@ -380,5 +380,14 @@ h1, h2, h3, strong, output { font-variant-numeric: lining-nums; }
 /* карусели: только горизонтальная прокрутка, без «езды» вверх-вниз */
 .reviews__grid { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; padding-top: 6px; padding-bottom: 6px; }
 
-/* фото услуг показываются только на телефоне (css/mobile.css) */
-.service__img { display: none; }
+/* фото в карточках услуг — одной высоты */
+.service { overflow: hidden; }
+.service__img { display: block; width: calc(100% + 64px); max-width: none; height: 190px; margin: -32px -32px 22px; object-fit: cover; transition: transform .8s ease; }
+.service:hover .service__img { transform: scale(1.04); }
+.service:has(.service__img) h3 { margin-top: 10px; }
+
+/* галерея: ровная сетка, все фото одного размера */
+.gallery { grid-template-columns: repeat(5, 1fr); grid-auto-rows: auto; grid-auto-flow: row; }
+.gallery__item { aspect-ratio: 4 / 5; }
+.gallery .g-wide, .gallery .g-tall { grid-column: auto; grid-row: auto; }
+@media (max-width: 960px) { .gallery { grid-template-columns: repeat(2, 1fr); } }

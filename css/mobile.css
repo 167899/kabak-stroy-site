@@ -68,14 +68,15 @@
   .service:has(.service__img) { justify-content: flex-start; }
   .service--big { grid-column: auto; grid-row: auto; min-height: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; }
   .service--big::before { display: none; }
-  .service--big img { position: relative; inset: auto; height: 150px; flex: none; }
+  .service--big img { position: relative; inset: auto; height: 150px; flex: none; transform: none !important; }
   .service--big .service__body { padding: 16px 20px 20px; }
   .service--big h3 { font-size: 21px; padding-top: 0; margin: 4px 0 0; }
   .service--big p { display: none; }
   .service--big .tags { margin-top: 12px; gap: 6px; }
   .service--big .tags li { font-size: 12px; padding: 5px 10px; }
 
-  .gallery { grid-auto-columns: 82%; grid-auto-rows: 380px; }
+  .gallery { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; grid-auto-rows: 380px; }
+  .gallery__item { aspect-ratio: auto; }
   .g-wide, .g-tall { grid-column: auto; grid-row: auto; }
   .gallery__item span { opacity: 1; transform: none; }
   .onsite { margin-top: 48px; }
