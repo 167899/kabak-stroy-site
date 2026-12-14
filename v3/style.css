@@ -239,8 +239,6 @@ button, input { font: inherit; color: inherit; }
 .footer__copy a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- FAB & lightbox ---------- */
-.fab { position: fixed; right: 20px; bottom: 20px; z-index: 40; height: 48px; display: grid; place-items: center; padding: 0 22px; border-radius: 100px; background: var(--text); color: var(--bg); font-weight: 500; font-size: 14px; box-shadow: 0 20px 40px -12px rgba(1, 39, 28, .4); transform: translateY(120px); transition: .5s var(--ease); }
-.fab.show { transform: none; }
 .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(5, 8, 7, .96); backdrop-filter: blur(8px); display: grid; place-items: center; }
 .lightbox[hidden] { display: none; }
 .lightbox img { max-width: 90vw; max-height: 86vh; border-radius: 12px; }

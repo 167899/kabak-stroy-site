@@ -1,9 +1,7 @@
-// ---------- header & FAB on scroll ----------
+// ---------- header on scroll ----------
 const header = document.querySelector('.header');
-const fab = document.querySelector('.fab');
 const onScroll = () => {
   header.classList.toggle('scrolled', scrollY > 20);
-  fab.classList.toggle('show', scrollY > innerHeight * 0.8);
 };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();

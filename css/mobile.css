@@ -137,5 +137,4 @@
   .lead h3 { font-size: 22px; }
 
   .footer__inner { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .fab { right: 12px; bottom: 12px; height: 46px; }
 }
