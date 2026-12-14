@@ -51,7 +51,7 @@
 .marquee__track { display: flex; width: max-content; gap: 44px; animation: marquee 38s linear infinite; }
 .marquee span { display: inline-flex; align-items: center; gap: 44px; font-family: var(--head); font-size: clamp(22px, 3vw, 40px); font-weight: 400; letter-spacing: -.03em; white-space: nowrap; color: var(--text); }
 .marquee span::after { content: "✦"; font-size: .55em; color: var(--accent); }
-.marquee span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--text-2); }
+.marquee span:nth-child(even) { color: var(--accent); }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
