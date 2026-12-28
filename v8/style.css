@@ -1,13 +1,13 @@
 /* Kabak Stroy — демо 8: фото на весь перший екран, стиснутий гротеск Oswald, бурштиновий акцент.
-   Базові стилі — з v6, тут лише відмінності. */
-:root { --lime: #f2b33d; --display: "Oswald", "Inter Tight", sans-serif; }
+   Базові стилі й кольори — у base.css, тут лише відмінності. */
+:root { --display: "Oswald", "Inter Tight", sans-serif; }
 
 .big, .final__title, .live__h, .tile__t, .q legend, .h8__title, .stats dd, .result__sum, .steps b, .ticker span, .final__phone {
   font-family: var(--display); font-weight: 600; letter-spacing: 0; word-spacing: 0;
 }
 .big { font-size: clamp(44px, 6.4vw, 104px); line-height: .98; }
 .final__title { line-height: .98; }
-em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(--lime); }
+em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(--accent-text); }
 .sec--light em, .sec--lime em { color: inherit; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; }
 
 /* прямі кути — будівельна подача */
@@ -18,7 +18,7 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 .hero { padding: 0; display: grid; }
 .mosaic { grid-area: 1 / 1; display: grid; grid-template-columns: 1.35fr 1fr 1.15fr; gap: 4px; height: min(90svh, 860px); min-height: 560px; position: relative; }
 .mosaic img { width: 100%; height: 100%; object-fit: cover; }
-.mosaic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(1, 26, 19, .96) 0%, rgba(1, 26, 19, .7) 38%, rgba(1, 26, 19, .1) 70%, rgba(1, 26, 19, .25) 100%); }
+.mosaic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--shade-rgb), .96) 0%, rgba(var(--shade-rgb), .7) 38%, rgba(var(--shade-rgb), .1) 70%, rgba(var(--shade-rgb), .25) 100%); }
 .h8 { grid-area: 1 / 1; align-self: end; position: relative; z-index: 2; padding-bottom: clamp(32px, 5vw, 64px); }
 .h8__title { font-size: clamp(56px, 9.6vw, 156px); line-height: .92; text-transform: uppercase; max-width: 12ch; }
 .h8 .hero__foot { grid-column: auto; margin-top: 28px; max-width: 980px; }
@@ -30,7 +30,7 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 }
 @media (max-width: 640px) {
   .mosaic { grid-template-columns: 1fr; height: 84svh; min-height: 600px; }
-  .mosaic::after { background: linear-gradient(to top, rgba(1, 26, 19, .97) 0%, rgba(1, 26, 19, .8) 45%, rgba(1, 26, 19, .15) 80%, rgba(1, 26, 19, .3) 100%); }
+  .mosaic::after { background: linear-gradient(to top, rgba(var(--shade-rgb), .97) 0%, rgba(var(--shade-rgb), .8) 45%, rgba(var(--shade-rgb), .15) 80%, rgba(var(--shade-rgb), .3) 100%); }
   .mosaic__a, .mosaic__c { display: none; }
   .h8__title { font-size: clamp(54px, 16vw, 68px); }
   .h8 .hero__foot { margin-top: 18px; gap: 18px; }
@@ -43,7 +43,7 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 .obj { margin-top: clamp(40px, 5vw, 64px); }
 .obj__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
 .obj__t { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3vw, 40px); line-height: 1.05; text-transform: uppercase; }
-.obj__t span { color: var(--lime); white-space: nowrap; }
+.obj__t span { color: var(--accent-text); white-space: nowrap; }
 .obj__meta { color: var(--muted); font-size: 15px; }
 .obj__row figure { width: clamp(220px, 24vw, 330px); }
 .obj__row img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; border-radius: 4px; }
@@ -56,11 +56,11 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 
 /* вартість, написана від руки прямо на фото; тінь у куті, щоб читалося на світлих стінах */
 .shot { position: relative; overflow: hidden; border-radius: 4px; }
-.price { position: absolute; padding: 18px 22px; font: 700 27px/1 "Caveat", cursive; color: #fff; pointer-events: none; text-shadow: 0 1px 6px rgba(1, 26, 19, .7); }
-.price::before { content: ""; position: absolute; z-index: -1; inset: -60px -90px; background: radial-gradient(closest-side, rgba(1, 26, 19, .7), rgba(1, 26, 19, .48) 55%, rgba(1, 26, 19, 0)); }
-.price b { display: block; margin-top: 2px; font-size: 44px; line-height: .95; color: var(--lime); white-space: nowrap; }
+.price { position: absolute; padding: 18px 22px; font: 700 27px/1 "Caveat", cursive; color: #fff; pointer-events: none; text-shadow: 0 1px 6px rgba(var(--shade-rgb), .7); }
+.price::before { content: ""; position: absolute; z-index: -1; inset: -60px -90px; background: radial-gradient(closest-side, rgba(var(--shade-rgb), .7), rgba(var(--shade-rgb), .48) 55%, rgba(var(--shade-rgb), 0)); }
+.price b { display: block; margin-top: 2px; font-size: 44px; line-height: .95; color: var(--accent-text); white-space: nowrap; }
 .price small { display: block; margin-top: 4px; font-size: 24px; }
-.price svg { display: block; width: 100%; height: 12px; margin-top: 2px; fill: none; stroke: var(--lime); stroke-width: 2.5; stroke-linecap: round; }
+.price svg { display: block; width: 100%; height: 12px; margin-top: 2px; fill: none; stroke: var(--accent-text); stroke-width: 2.5; stroke-linecap: round; }
 .price--tl { top: 0; left: 0; rotate: -4deg; }
 .price--tr { top: 0; right: 0; rotate: 4deg; }
 .price--bl { bottom: 0; left: 0; rotate: 4deg; }
@@ -68,7 +68,7 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 
 /* стрілки і перетягування стрічок об’єктів */
 .obj__side { display: flex; align-items: center; gap: 20px; }
-.obj__arrows button { width: 46px; height: 46px; color: var(--white, #eef0e8); }
+.obj__arrows button { width: 46px; height: 46px; color: var(--text); }
 .obj__arrows button:disabled { opacity: .3; cursor: default; border-color: var(--line); color: inherit; }
 .obj__row { cursor: grab; }
 .obj__row.is-drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
@@ -93,7 +93,7 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 .lb__img { display: block; max-width: calc(100vw - 160px); max-height: calc(100svh - 110px); width: auto; height: auto; object-fit: contain; border-radius: 4px; user-select: none; }
 .lb__cap { font-size: 15px; color: rgba(238, 240, 232, .75); text-align: center; white-space: pre; }
 .lb__btn { position: absolute; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(238, 240, 232, .3); background: rgba(1, 14, 10, .5); color: inherit; display: grid; place-items: center; cursor: pointer; transition: border-color .2s, color .2s; }
-.lb__btn:hover { border-color: var(--lime); color: var(--lime); }
+.lb__btn:hover { border-color: var(--accent-text); color: var(--accent-text); }
 .lb__btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
 .lb__prev { left: 28px; top: 50%; transform: translateY(-50%); }
 .lb__next { right: 28px; top: 50%; transform: translateY(-50%); }
@@ -109,4 +109,14 @@ html.lb-open { overflow: hidden; }
   .lb__prev { left: calc(50% - 62px); }
   .lb__next { right: calc(50% - 62px); }
   .lb__close { top: 12px; right: 12px; width: 46px; height: 46px; }
+}
+
+/* стрілка «Догори»: колір підбирає app.js за фоном під нею */
+.up { position: fixed; right: 10px; bottom: 20px; z-index: 39; display: grid; place-items: center; width: 48px; height: 48px; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s, translate .2s; }
+.up.is-shown { opacity: 1; visibility: visible; }
+.up:hover { translate: 0 -4px; }
+.up svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.up.is-photo { color: #fff; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .75)); }
+@media (max-width: 640px) {
+  .up { right: 8px; bottom: calc(84px + env(safe-area-inset-bottom)); }
 }

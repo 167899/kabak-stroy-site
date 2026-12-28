@@ -1,0 +1,157 @@
+/* Kabak Stroy, v8 — кольорові теми. Змінюються лише змінні з base.css, верстка та сама. «Смарагд» — у base.css. */
+
+/* рядок вибору над шапкою */
+:root { --bar: 40px; }
+.themes { background: #fff; color: #1c1c1c; }
+.themes__in { display: flex; align-items: center; height: 40px; gap: 4px; font-size: 14px; }
+.themes button { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 9px; border: 0; background: none; color: #555; cursor: pointer; font-weight: 500; }
+.themes i { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .25); }
+.themes button:hover, .themes [aria-pressed="true"] { color: #000; }
+.themes [aria-pressed="true"] i { outline: 2px solid #111; outline-offset: 2px; }
+.themes :focus-visible { outline-color: #111; outline-offset: -3px; }
+.themes p { margin-left: auto; white-space: nowrap; color: #555; }
+.themes p b { display: none; }
+.themes__in { overflow-x: auto; scrollbar-width: none; }
+.themes__in::-webkit-scrollbar { display: none; }
+@media (max-width: 1500px) {
+  .themes p { display: none; }
+}
+@media (max-width: 1240px) {
+  .themes button span { display: none; }
+  .themes p { display: block; }
+  .themes p b { display: inline; color: #000; }
+  .themes p span::before { content: " — "; }
+}
+@media (max-width: 640px) {
+  .themes__in { gap: 0; }
+  .themes button { padding: 0 9px; }
+  /* кружечки гортаються вбік, назва обраного лишається праворуч */
+  .themes p { position: sticky; right: 0; padding: 0 0 0 14px; line-height: 40px; background: linear-gradient(to right, transparent, #fff 14px); }
+  .themes p span { display: none; }
+}
+
+/* Помаранч: графіт і помаранчевий */
+[data-theme="orange"] {
+  --bg: #1d2024; --bg-rgb: 29, 32, 36; --deep: #131518; --card: #30353b;
+  --text: #f3f4f5; --muted: #adb4bb; --line: rgba(243, 244, 245, .17);
+  --light: #e9ebed; --tile: #fff; --ink: #1d2024; --ink-2: #515962; --line-ink: rgba(29, 32, 36, .16);
+  --accent: #ff7d1f; --accent-hover: #ff9446; --on-accent: #17191c; --accent-text: #ff8b36;
+  --strong: #1d2024; --star: #ffb52e;
+  --shade-rgb: 16, 18, 21; --dark-text: #f3f4f5; --dark-muted: #c0c6cb; --dark-line: rgba(243, 244, 245, .2); --dark-accent: #ff8b36;
+}
+
+/* ---------- за кольорами відомих магазинів: зняті з їхніх сайтів, де треба — трохи темніші заради читабельності ---------- */
+
+/* Rozetka: чорна шапка, білий, зелений (на сайті #00a046) */
+[data-theme="rozetka"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #ebebeb; --card: #f5f5f5;
+  --text: #221f1f; --muted: #5e5b5b; --line: rgba(34, 31, 31, .17);
+  --light: #f3f3f3; --tile: #fff; --ink: #221f1f; --ink-2: #5e5b5b; --line-ink: rgba(34, 31, 31, .16);
+  --accent: #00853a; --accent-hover: #009a44; --on-accent: #fff; --accent-text: #007a35;
+  --strong: #221f1f; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 20, 18, 18; --dark-text: #fff; --dark-muted: #cfcccc; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #43d97f;
+  --top: #221f1f; --top-rgb: 34, 31, 31;
+}
+
+/* Comfy: білий, яскраво-зелений, помаранчевий */
+[data-theme="comfy"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #eaf6e7; --card: #f4f5f8;
+  --text: #1b1b1b; --muted: #5a5a5a; --line: rgba(20, 20, 20, .17);
+  --light: #f1f2f7; --tile: #fff; --ink: #1b1b1b; --ink-2: #5a5a5a; --line-ink: rgba(20, 20, 20, .16);
+  --accent: #43b02a; --accent-hover: #57c63d; --on-accent: #10240b; --accent-text: #bf4208;
+  --strong: #1b1b1b; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 14, 24, 11; --dark-text: #fff; --dark-muted: #d0d6ce; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #ffa04d;
+}
+
+/* Prom: білий, фіолетовий */
+[data-theme="prom"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #ebe8f6; --card: #f4f4f9;
+  --text: #01011b; --muted: #5c5c72; --line: rgba(1, 1, 27, .17);
+  --light: #f4f4f9; --tile: #fff; --ink: #01011b; --ink-2: #5c5c72; --line-ink: rgba(1, 1, 27, .16);
+  --accent: #7b04df; --accent-hover: #9028ec; --on-accent: #fff; --accent-text: #7b04df;
+  --strong: #2b0a57; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 22, 5, 45; --dark-text: #fff; --dark-muted: #dccff0; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #d2a5ff;
+}
+
+/* Епіцентр: синя шапка, білий, жовтий */
+[data-theme="epicentr"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #dfe7f6; --card: #f1f4fb;
+  --text: #1d2836; --muted: #526072; --line: rgba(29, 40, 54, .17);
+  --light: #e9eef9; --tile: #fff; --ink: #1d2836; --ink-2: #526072; --line-ink: rgba(29, 40, 54, .16);
+  --accent: #fdec04; --accent-hover: #fff25a; --on-accent: #0a2f5e; --accent-text: #0d56ab;
+  --strong: #1061c1; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 0, 34, 76; --dark-text: #fff; --dark-muted: #dfeafa; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #fdec04;
+  --top: #1061c1; --top-rgb: 16, 97, 193;
+}
+
+/* Amazon: темно-синя шапка, білий, помаранчевий */
+[data-theme="amazon"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #e3e6e6; --card: #f3f5f5;
+  --text: #0f1111; --muted: #555c5c; --line: rgba(15, 17, 17, .17);
+  --light: #eaeded; --tile: #fff; --ink: #0f1111; --ink-2: #555c5c; --line-ink: rgba(15, 17, 17, .16);
+  --accent: #ff9900; --accent-hover: #ffad33; --on-accent: #131921; --accent-text: #00697b;
+  --strong: #232f3e; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 15, 21, 30; --dark-text: #fff; --dark-muted: #cdd4dc; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #ffa41c;
+  --top: #131921; --top-rgb: 19, 25, 33;
+}
+
+/* Walmart: синя шапка й кнопки, жовта іскра */
+[data-theme="walmart"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #e2ecfd; --card: #f1f5fd;
+  --text: #1a2433; --muted: #526075; --line: rgba(26, 36, 51, .17);
+  --light: #eef4fe; --tile: #fff; --ink: #1a2433; --ink-2: #526075; --line-ink: rgba(26, 36, 51, .16);
+  --accent: #0053e2; --accent-hover: #1f6bf0; --on-accent: #fff; --accent-text: #0053e2;
+  --strong: #0053e2; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 0, 26, 74; --dark-text: #fff; --dark-muted: #dce8fc; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #ffc220;
+  --top: #0053e2; --top-rgb: 0, 83, 226;
+}
+
+/* OLX: темна хвоя, білий, бірюзовий */
+[data-theme="olx"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #e3eded; --card: #f2f5f5;
+  --text: #02282c; --muted: #48666a; --line: rgba(2, 40, 44, .17);
+  --light: #f2f4f5; --tile: #fff; --ink: #02282c; --ink-2: #48666a; --line-ink: rgba(2, 40, 44, .16);
+  --accent: #23e5db; --accent-hover: #5cefe7; --on-accent: #02282c; --accent-text: #00706c;
+  --strong: #02282c; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 2, 32, 35; --dark-text: #fff; --dark-muted: #c3d6d8; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #23e5db;
+  --top: #02282c; --top-rgb: 2, 40, 44;
+}
+
+/* Monobank: чорна картка й кораловий */
+[data-theme="mono"] {
+  --bg: #161616; --bg-rgb: 22, 22, 22; --deep: #0b0b0b; --card: #2b2b2b;
+  --text: #fff; --muted: #b5b5b9; --line: rgba(255, 255, 255, .18);
+  --light: #f3f4f8; --tile: #fff; --ink: #161616; --ink-2: #56565c; --line-ink: rgba(0, 0, 0, .15);
+  --accent: #fa5255; --accent-hover: #ff7073; --on-accent: #161616; --accent-text: #ff6669;
+  --strong: #161616; --star: #ffc24a;
+  --shade-rgb: 10, 10, 10; --dark-text: #fff; --dark-muted: #c9c9cd; --dark-line: rgba(255, 255, 255, .22); --dark-accent: #ff6669;
+}
+
+/* Нова пошта: білий і червоний */
+[data-theme="nova"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #fbeae8; --card: #f4f4f6;
+  --text: #1f1f1d; --muted: #5b5b58; --line: rgba(31, 31, 29, .17);
+  --light: #f2f2f5; --tile: #fff; --ink: #1f1f1d; --ink-2: #5b5b58; --line-ink: rgba(31, 31, 29, .16);
+  --accent: #da291c; --accent-hover: #ea3a2d; --on-accent: #fff; --accent-text: #cf2418;
+  --strong: #1f1f1d; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 18, 14, 13; --dark-text: #fff; --dark-muted: #d6d3d2; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #ff8a80;
+}
+
+/* Apple: білий, світло-сірий, синя кнопка */
+[data-theme="apple"] {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --deep: #ececef; --card: #f5f5f7;
+  --text: #1d1d1f; --muted: #66666b; --line: rgba(29, 29, 31, .17);
+  --light: #f5f5f7; --tile: #fff; --ink: #1d1d1f; --ink-2: #66666b; --line-ink: rgba(29, 29, 31, .16);
+  --accent: #0071e3; --accent-hover: #1a84f0; --on-accent: #fff; --accent-text: #0066cc;
+  --strong: #1d1d1f; --star: #f0a71c; --scheme: light;
+  --shade-rgb: 8, 8, 10; --dark-text: #fff; --dark-muted: #d2d2d7; --dark-line: rgba(255, 255, 255, .26); --dark-accent: #6cb6ff;
+}
+
+/* у цих магазинів шапка темна: ті самі «нічні» змінні, що й поверх фото */
+:is([data-theme="rozetka"], [data-theme="epicentr"], [data-theme="amazon"], [data-theme="walmart"], [data-theme="olx"]) .top {
+  --bg: var(--top); --bg-rgb: var(--top-rgb);
+  --text: var(--dark-text); --muted: var(--dark-muted); --line: var(--dark-line); --accent-text: var(--dark-accent);
+  color: var(--text);
+}
+/* синя кнопка на синій шапці губиться, тому в шапці вона жовта */
+[data-theme="walmart"] .top { --accent: #ffc220; --accent-hover: #ffd05a; --on-accent: #0a2350; }

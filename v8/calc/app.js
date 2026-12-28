@@ -1,6 +1,6 @@
 // Калькулятор на сторінці v8: три питання → сума. Математика — в engine.js, ціни й норми — в prices.js.
-import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD, PHONE } from './prices.js?v=20261229-0042';
-import { estimate } from './engine.js?v=20261229-0042';
+import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD, PHONE } from './prices.js?v=20261229-0110-9';
+import { estimate } from './engine.js?v=20261229-0110-9';
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('uk-UA');
@@ -25,7 +25,7 @@ let answers = {};
 let step = 0;
 let choice = {};                                   // увімкнені/вимкнені людиною пакети робіт
 let extras = {};                                   // { design, furniture }: чи додані в суму
-let amounts = {};                                  // кількості, змінені кнопками − і +
+let changes = {};                                  // на скільки людина змінила кількість кнопками − і +
 let ceiling = CEILINGS[0];
 const furniture = { width: 0, height: ceiling.height };   // м, задає людина бігунками
 let rate = USD.fallback;
@@ -59,7 +59,7 @@ function answer(key, value) {
   }
   if (step < STEPS.length - 1) return ask(step + 1);
   choice = {};
-  amounts = {};
+  changes = {};
   furniture.width = FLATS[answers.flat].furnitureWidth;
   ceiling = CEILINGS[0];
   furniture.height = ceiling.height;
@@ -91,7 +91,7 @@ function render() {
   const e = estimate(
     params,
     {
-      choice, amounts, rate,
+      choice, changes, rate,
       extras: {
         design: { on: extras.design, m2: area },
         furniture: { on: extras.furniture, m2: furniture.width * furniture.height },
@@ -111,10 +111,15 @@ function render() {
   $('areaOut').textContent = `${area} м²`;
   paintFill($('area'));
 
-  BUNDLES.forEach(({ id }) => { rows[id].label.hidden = !e.bundles.some(b => b.id === id); });
+  BUNDLES.forEach(({ id }) => {
+    const absent = !e.bundles.some(b => b.id === id);
+    rows[id].label.hidden = absent;
+    if (absent && steppers[id]) steppers[id].box.hidden = true;
+  });
   for (const b of e.bundles) {
-    paintRow(b.id, b, describe(b), `≈ ${rounded(b.sum)}`);
-    paintStepper(b.id, b.on, b.works[0]);
+    const countBelow = b.on && steppers[b.id];   // опис і кількість — у рядку з кнопками − і +
+    paintRow(b.id, b, countBelow ? '' : describe(b, true), `≈ ${rounded(b.sum)}`);
+    paintStepper(b, area);
   }
   const [design, cabinets] = e.extras;
   paintRow('design', design, `від $${nf.format(design.usd)} за проєкт на всю квартиру ${area} м²`, `від ${rounded(design.sum)}`);
@@ -135,10 +140,12 @@ function paintFill(range) {
 
 const rounded = n => uah(Math.round(n / 500) * 500);
 
-function describe(bundle) {
-  if (bundle.id === 'finish' && answers.finish === 'unknown') return 'шпаклівка й оздоблення, середня ціна двох варіантів';
-  const countBelow = bundle.on && steppers[bundle.id];   // кількість уже видно біля кнопок − і +
-  return bundle.works.map(w => (w.whole || countBelow ? w.name : `${w.name}: ${amount(w)}`)).join(', ');
+// withCount — дописати загальну кількість (коли поруч немає кнопок − і +)
+function describe(bundle, withCount) {
+  const works = bundle.id === 'finish' && answers.finish === 'unknown'
+    ? 'середня ціна двох варіантів'
+    : bundle.works.map(w => (w.own ? `${w.name}: ${amount(w)}` : w.name)).join(', ');
+  return withCount && bundle.unit ? `${works}: ${amount(bundle)}` : works;
 }
 
 // ---------- рядки з галочками: створюємо один раз, далі лише оновлюємо ----------
@@ -167,31 +174,34 @@ function paintRow(id, { name, on }, what, price) {
   r.price.textContent = price;
 }
 
-// Кнопки − і + під рядком: людина знає, скільки їй треба дверей, розеток чи метрів.
+// Рядок з описом і кнопками − і +: за замовчуванням наш розрахунок, людина уточнює, якщо знає більше.
 const steppers = {};
-function addStepper({ id, name, adjustable: { hint, step } }) {
+function addStepper({ id, name, count: { step } }) {
+  const what = name.paint ?? name;
   const box = document.createElement('div');
   box.className = 'stepper';
-  box.innerHTML = `<span>${hint}</span><button type="button" aria-label="${name}: менше">−</button><output aria-live="polite"></output><button type="button" aria-label="${name}: більше">+</button>`;
+  box.innerHTML = `<span></span><button type="button" aria-label="${what}: менше">−</button><output aria-live="polite"></output><button type="button" aria-label="${what}: більше">+</button>`;
   const [less, more] = box.querySelectorAll('button');
-  const set = n => { amounts[id] = Math.min(300, Math.max(1, n)); render(); };
+  const set = n => { changes[id] = Math.min(999, Math.max(1, n)) - steppers[id].base; render(); };
   // з кроком 5 рухаємось круглими числами: 56 → 60 → 65 або 56 → 55 → 50
   less.addEventListener('click', () => set((Math.ceil(steppers[id].value / step) - 1) * step));
   more.addEventListener('click', () => set((Math.floor(steppers[id].value / step) + 1) * step));
   $('bundles').append(box);
-  steppers[id] = { box, out: box.querySelector('output'), value: 0 };
+  steppers[id] = { box, what: box.querySelector('span'), out: box.querySelector('output'), value: 0, base: 0 };
 }
-function paintStepper(id, on, work) {
-  const s = steppers[id];
+function paintStepper(bundle, area) {
+  const s = steppers[bundle.id];
   if (!s) return;
-  s.value = work.qty;
-  s.box.hidden = !on;
-  s.out.textContent = amount(work);
+  s.value = bundle.qty;
+  s.base = bundle.base;
+  s.box.hidden = !bundle.on;
+  s.what.textContent = bundle.base === area && bundle.qty < area ? 'частина квартири' : describe(bundle, false);
+  s.out.textContent = amount(bundle);
 }
 
 BUNDLES.forEach(b => {
   addRow(b.id, on => { choice[b.id] = on; });
-  if (b.adjustable) addStepper(b);
+  if (b.count) addStepper(b);
 });
 Object.keys(EXTRAS).forEach(id => addRow(id, on => { extras[id] = on; }));
 
@@ -249,7 +259,7 @@ function renderLinks(e, range, about) {
     `Зараз: ${label('state').toLowerCase()}. Стіни: ${label('finish').toLowerCase()}`,
     `Розрахунок на сайті: ${range}`,
     `У розрахунку: ${[...e.bundles, ...e.extras].filter(b => b.on)
-      .map(b => b.name.toLowerCase() + (steppers[b.id] ? ` ${amount(b.works[0])}` : '') + (b.id === 'furniture' ? ` ${metres(furniture.width)} завширшки, ${metres(furniture.height)} заввишки` : '')).join(', ')}`,
+      .map(b => b.name.toLowerCase() + (steppers[b.id] ? ` ${amount(b)}` : '') + (b.id === 'furniture' ? ` ${metres(furniture.width)} завширшки, ${metres(furniture.height)} заввишки` : '')).join(', ')}`,
   ].join('\n');
   $('tg').href = `https://t.me/${PHONE}?text=${encodeURIComponent(text)}`;
   $('viber').href = `viber://chat?number=${encodeURIComponent(PHONE)}&draft=${encodeURIComponent(text)}`;

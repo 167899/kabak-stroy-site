@@ -1,42 +1,43 @@
 // Прейскурант і норми калькулятора. Щоб змінити розрахунок, достатньо правити цей файл.
 
+const POINTS = ['точка', 'точки', 'точок'];   // форми для 1, 2–4, 5 і більше
+
 // Те, що бачить людина: зрозумілі пакети.
 // states — у якому стані квартири пакет увімкнено одразу (немає — завжди), only — у якому його взагалі показувати,
-// adjustable — кількість можна змінити кнопками − і +: hint — підпис, step — на скільки за одне натискання.
+// count — кількість, яку людина може уточнити кнопками − і +: measure — наш розрахунок (з engine.js), step — на скільки за натискання.
 export const BUNDLES = [
-  { id: 'demolition', name: 'Демонтаж старого ремонту', only: ['old'] },
-  { id: 'screed',    name: 'Стяжка підлоги', states: ['bare', 'old'] },
-  { id: 'plaster',   name: 'Вирівняти стіни', states: ['bare', 'old'] },
-  { id: 'finish',    name: { wallpaper: 'Шпалери', paint: 'Фарбування стін', unknown: 'Шпалери або фарба' } },
-  { id: 'tile',      name: 'Плитка в санвузлі й на кухні' },
-  { id: 'ceiling',   name: 'Натяжна стеля' },
-  { id: 'floor',     name: 'Ламінат і плінтуси' },
-  { id: 'doors',     name: 'Міжкімнатні двері', adjustable: { hint: 'Кількість', step: 1 } },
-  { id: 'electric',  name: 'Електрика', states: ['bare', 'old'], adjustable: { hint: 'Кількість', step: 5 } },
-  { id: 'plumbing',  name: 'Сантехніка', states: ['bare', 'old'], adjustable: { hint: 'Кількість', step: 1 } },
+  { id: 'demolition', name: 'Демонтаж старого ремонту', only: ['old'], count: { measure: 'floor', unit: 'м²', step: 1 } },
+  { id: 'screed',    name: 'Стяжка підлоги', states: ['bare', 'old'], count: { measure: 'floor', unit: 'м²', step: 1 } },
+  { id: 'plaster',   name: 'Вирівняти стіни', states: ['bare', 'old'], count: { measure: 'walls', unit: 'м²', step: 5 } },
+  { id: 'finish',    name: { wallpaper: 'Шпалери', paint: 'Фарбування стін', unknown: 'Шпалери або фарба' }, count: { measure: 'dryWalls', unit: 'м²', step: 5 } },
+  { id: 'tile',      name: 'Плитка в санвузлі й на кухні', count: { measure: 'tile', unit: 'м²', step: 1 } },
+  { id: 'ceiling',   name: 'Натяжна стеля', count: { measure: 'floor', unit: 'м²', step: 1 } },
+  { id: 'floor',     name: 'Ламінат і плінтуси', count: { measure: 'dryFloor', unit: 'м²', step: 1 } },
+  { id: 'doors',     name: 'Міжкімнатні двері', count: { measure: 'doors', unit: 'шт', step: 1 } },
+  { id: 'electric',  name: 'Електрика', states: ['bare', 'old'], count: { measure: 'electric', unit: POINTS, step: 5 } },
+  { id: 'plumbing',  name: 'Сантехніка', states: ['bare', 'old'], count: { measure: 'plumbing', unit: POINTS, step: 1 } },
   { id: 'auxiliary', name: 'Підсобні роботи' },
-  { id: 'warmFloor', name: 'Тепла підлога', states: [], adjustable: { hint: 'Кількість', step: 1 } },
-  { id: 'drywall',   name: 'Гіпсокартон', states: [], adjustable: { hint: 'Кількість', step: 1 } },
+  { id: 'warmFloor', name: 'Тепла підлога', states: [], count: { measure: 'bathFloor', unit: 'м²', step: 1 } },
+  { id: 'drywall',   name: 'Гіпсокартон', states: [], count: { measure: 'drywall', unit: 'м²', step: 1 } },
 ];
 
 // Розцінки прораба «робота з чорновими матеріалами», грн за одиницю. measure — обсяг, який рахує engine.js.
-const POINTS = ['точка', 'точки', 'точок'];   // форми для 1, 2–4, 5 і більше
-
 // whole — ціна за весь об'єкт: кількість людині не показуємо.
+// own — обсяг відрізняється від кількості пакета, тож пишемо його окремо; fixed — він не змінюється разом із нею.
 export const WORKS = [
   { bundle: 'demolition', name: 'уся квартира',           unit: 'м²',  price: 350,   measure: 'floor' },
   { bundle: 'screed',    name: 'уся квартира',            unit: 'м²',  price: 750,   measure: 'floor' },
   { bundle: 'plaster',   name: 'штукатурка',              unit: 'м²',  price: 550,   measure: 'walls' },
-  { bundle: 'finish',    name: 'шпаклівка під шпалери',   unit: 'м²',  price: 450,   measure: 'wallpaper' },
+  { bundle: 'finish',    name: 'шпаклівка',               unit: 'м²',  price: 450,   measure: 'wallpaper' },
   { bundle: 'finish',    name: 'поклейка шпалер',         unit: 'м²',  price: 300,   measure: 'wallpaper' },
   { bundle: 'finish',    name: 'склохолст',               unit: 'м²',  price: 280,   measure: 'paint' },
-  { bundle: 'finish',    name: 'шпаклівка під фарбу',     unit: 'м²',  price: 550,   measure: 'paint' },
+  { bundle: 'finish',    name: 'шпаклівка',               unit: 'м²',  price: 550,   measure: 'paint' },
   { bundle: 'finish',    name: 'фарбування',              unit: 'м²',  price: 350,   measure: 'paint' },
-  { bundle: 'tile',      name: 'гідроізоляція',           unit: 'м²',  price: 350,   measure: 'waterproof' },
   { bundle: 'tile',      name: 'плитка',                  unit: 'м²',  price: 1800,  measure: 'tile' },
+  { bundle: 'tile',      name: 'гідроізоляція',           unit: 'м²',  price: 350,   measure: 'waterproof', fixed: true },
   { bundle: 'ceiling',   name: 'уся квартира',            unit: 'м²',  price: 650,   measure: 'floor' },
   { bundle: 'floor',     name: 'ламінат',                 unit: 'м²',  price: 450,   measure: 'dryFloor' },
-  { bundle: 'floor',     name: 'плінтуси',                unit: 'м',   price: 350,   measure: 'skirting' },
+  { bundle: 'floor',     name: 'плінтуси',                unit: 'м',   price: 350,   measure: 'skirting', own: true },
   { bundle: 'doors',     name: 'монтаж',                  unit: 'шт',  price: 2800,  measure: 'doors' },
   { bundle: 'electric',  name: 'розетки, вимикачі, світло', unit: POINTS, price: 650,  measure: 'electric' },
   { bundle: 'plumbing',  name: 'виводи води й каналізації', unit: POINTS, price: 4500, measure: 'plumbing' },
