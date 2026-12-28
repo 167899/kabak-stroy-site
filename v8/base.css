@@ -31,13 +31,14 @@
   --serif: "Playfair Display", Georgia, serif;
   --gutter: clamp(18px, 4vw, 60px);
   --edge: max(var(--gutter), (100vw - 1320px) / 2);
+  --head: 72px;             /* висота шапки: від неї рахуються прокрутка й усе, що липне під шапкою */
   --bar: 0px;               /* висота рядка вибору кольорів над шапкою */
 }
 /* темні острівці: ті самі змінні, але в «нічних» значеннях */
-.h8, .tile, .price, .lb, .steps li:last-child { --text: var(--dark-text); --muted: var(--dark-muted); --line: var(--dark-line); --accent-text: var(--dark-accent); color: var(--text); }
+.h8, .tile, .price, .lb, .foot, .steps li:last-child { --text: var(--dark-text); --muted: var(--dark-muted); --line: var(--dark-line); --accent-text: var(--dark-accent); color: var(--text); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(76px + var(--bar)); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head) + var(--bar) - 1px); -webkit-text-size-adjust: 100%; }
 body { font: 400 17px/1.55 var(--sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -59,7 +60,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 500; text-trans
 
 /* ---------- шапка ---------- */
 .top { position: sticky; top: 0; z-index: 50; background: rgba(var(--bg-rgb), .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-.top__in { display: flex; align-items: center; gap: 28px; height: 72px; }
+.top__in { display: flex; align-items: center; gap: 28px; height: var(--head); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent-text); }
 .brand__mark { width: 36px; height: 36px; }
 .brand span { font-weight: 800; font-size: 14px; line-height: 1; letter-spacing: .02em; color: var(--text); }
@@ -246,9 +247,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 .final__links { display: flex; flex-wrap: wrap; gap: 10px; }
 .final__note { margin-top: 20px; color: var(--muted); }
 
-.foot { background: var(--deep); color: var(--muted); font-size: 14px; padding: 26px 0; }
-.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
-.foot a { color: var(--text); display: inline-block; padding: 8px 2px; }
 .dock { display: none; }
 
 /* ---------- великий екран: сітки замість стрічок ---------- */
@@ -286,7 +284,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .burger span { width: 24px; height: 2px; background: var(--text); transition: transform .25s; }
   .burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
   .burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .menu.is-open { display: flex; flex-direction: column; gap: 0; position: absolute; top: calc(72px + var(--bar)); left: 0; right: 0; padding: 8px var(--gutter) 24px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 22px; font-weight: 800; text-transform: uppercase; }
+  .menu.is-open { display: flex; flex-direction: column; gap: 0; position: absolute; top: calc(var(--head) + var(--bar)); left: 0; right: 0; padding: 8px var(--gutter) 24px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 22px; font-weight: 800; text-transform: uppercase; }
   .menu.is-open a { color: var(--text); padding: 14px 0; border-bottom: 1px solid var(--line); }
   .hero__title, .hero__foot { grid-column: 1 / -1; }
   .fan { grid-column: 1 / -1; grid-row: auto; height: 380px; max-width: 560px; width: 100%; justify-self: center; }
@@ -299,9 +297,9 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 /* ---------- телефон ---------- */
 @media (max-width: 640px) {
   body { font-size: 16px; padding-bottom: 78px; }
-  .top__in { height: 64px; gap: 10px; }
+  :root { --head: 64px; }
+  .top__in { gap: 10px; }
   .top__cta { display: none; }
-  .menu.is-open { top: calc(64px + var(--bar)); }
   .hero { padding-top: 18px; }
   .hero__in { row-gap: 24px; }
   .hero__title { font-size: clamp(48px, 15vw, 64px); line-height: .94; }

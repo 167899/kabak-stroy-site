@@ -1,7 +1,7 @@
 // Калькулятор на сторінці v8: три питання → сума. Математика — в engine.js, ціни й норми — в prices.js.
-import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD } from './prices.js?v=20261229-0128-10';
-import { estimate } from './engine.js?v=20261229-0128-10';
-import { initLead } from './lead.js?v=20261229-0128-10';
+import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD } from './prices.js?v=20261229-0134-15';
+import { estimate } from './engine.js?v=20261229-0134-15';
+import { initLead } from './lead.js?v=20261229-0134-15';
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('uk-UA');

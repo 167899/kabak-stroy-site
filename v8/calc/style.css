@@ -29,7 +29,7 @@
 .calc .link { min-height: 44px; margin-top: 12px; padding: 0; border: 0; background: none; color: var(--muted); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 
 /* відповідь */
-.calc .res__top { position: sticky; top: calc(72px + var(--bar)); z-index: 2; margin-inline: calc(var(--calc-pad) * -1); padding: 0 var(--calc-pad) 10px; background: var(--bg); }
+.calc .res__top { position: sticky; top: calc(var(--head) + var(--bar)); z-index: 2; margin-inline: calc(var(--calc-pad) * -1); padding: 0 var(--calc-pad) 10px; background: var(--bg); }
 .calc .res__top h3 { font-size: 17px; font-weight: 500; color: var(--muted); }
 .calc .res__top { padding-top: 14px; margin-top: -14px; }
 .calc .res__sum { font: 600 clamp(28px, 3.7vw, 50px)/1.15 var(--display); color: var(--accent-text); }
@@ -103,7 +103,6 @@
   .path { display: none; }
 }
 @media (max-width: 640px) {
-  .calc .res__top { top: calc(64px + var(--bar)); }
   .calc .res__top h3 { font-size: 14.5px; }
   .calc .pill--big { padding-inline: 10px; font-size: 17px; }
   .calc .size { padding-left: 0; }
