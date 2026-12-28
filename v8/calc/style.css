@@ -53,6 +53,7 @@
 .calc .own[open] + .cta .cta__main { background: var(--accent); color: var(--on-accent); }
 .calc .cta__alt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .calc .cta p { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.calc .cta .cta__hint { margin: 0 0 8px; text-align: center; }
 
 /* головна дія після ціни: уточнити під себе */
 .calc .own { margin-top: 18px; }

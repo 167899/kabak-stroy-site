@@ -1,6 +1,6 @@
 // Калькулятор на сторінці v8: три питання → сума. Математика — в engine.js, ціни й норми — в prices.js.
-import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD, PHONE } from './prices.js?v=20261229-0110-9';
-import { estimate } from './engine.js?v=20261229-0110-9';
+import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD, PHONE } from './prices.js?v=20261229-0115-2';
+import { estimate } from './engine.js?v=20261229-0115-2';
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('uk-UA');
@@ -254,7 +254,7 @@ fetch(USD.url)
 function renderLinks(e, range, about) {
   const label = key => STEPS.find(s => s.key === key).options.find(o => o.value === answers[key]).label;
   const text = [
-    'Добрий день! Хочу записатися на безкоштовний огляд.',
+    'Добрий день! Хочу замовити безкоштовний огляд.',
     about,
     `Зараз: ${label('state').toLowerCase()}. Стіни: ${label('finish').toLowerCase()}`,
     `Розрахунок на сайті: ${range}`,
@@ -265,14 +265,7 @@ function renderLinks(e, range, about) {
   $('viber').href = `viber://chat?number=${encodeURIComponent(PHONE)}&draft=${encodeURIComponent(text)}`;
 }
 
-// Уточнив розрахунок — пропонуємо надіслати саме його
-const paintCta = () => {
-  const open = $('own').open;
-  $('tg').textContent = open ? 'Надіслати мій розрахунок у Telegram' : 'Записатися на огляд у Telegram';
-  $('less').hidden = !open;
-};
-$('own').addEventListener('toggle', paintCta);
-paintCta();
+$('own').addEventListener('toggle', () => { $('less').hidden = !$('own').open; });
 
 $('area').addEventListener('input', render);
 $('back').addEventListener('click', () => ask(step - 1));
