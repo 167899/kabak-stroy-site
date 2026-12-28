@@ -32,6 +32,7 @@
     items = [...group.querySelectorAll('figure')].filter(f => f.querySelector('img'));
     const h = group.closest('.obj')?.querySelector('.obj__t');
     title = h ? [h.firstChild.textContent, h.querySelector('span')?.textContent].map(t => t?.trim()).filter(Boolean).join(' · ') : '';
+    if (group.dataset.price) title += ` · ${group.dataset.price}`;
     show(items.indexOf(fig));
     box.showModal();
     document.documentElement.classList.add('lb-open');

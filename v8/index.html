@@ -13,9 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="../img/kitchen-1.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@500;600;700&family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../v6/style.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="calc/style.css">
 </head>
 <body>
 
@@ -36,7 +37,7 @@
       <a href="#contacts">Контакти</a>
     </nav>
     <a href="tel:+380972730299" class="top__phone">+380 97 273 02 99</a>
-    <a href="#quiz" class="pill pill--lime top__cta">Розрахувати</a>
+    <a href="#calc" class="pill pill--lime top__cta">Розрахувати</a>
     <a href="tel:+380972730299" class="top__call" aria-label="Подзвонити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg></a>
     <button class="burger" id="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
@@ -56,7 +57,7 @@
       <div class="hero__foot">
         <p class="hero__lead">Квартири, будинки й комерція. Ціну пишемо в договорі й не змінюємо, платите по етапах, на роботи даємо 3&nbsp;роки гарантії.</p>
         <div class="hero__cta">
-          <a href="#quiz" class="pill pill--lime pill--big">Розрахувати вартість</a>
+          <a href="#calc" class="pill pill--lime pill--big">Розрахувати вартість</a>
           <div class="msgr">
             <a href="https://t.me/+380972730299" target="_blank" rel="noopener" aria-label="Написати в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5zM9 14.1l9-5.7c.4-.3.8-.1.5.2l-7.7 7-.3 3.2z"/></svg></a>
             <a href="viber://chat?number=%2B380972730299" aria-label="Написати у Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.6 2 3 5.1 3 10.4c0 2.9 1 5 2.9 6.4V21c0 .5.5.7.9.4l2.8-2.4c.8.1 1.6.2 2.4.2 5.4 0 9-3.1 9-8.4S17.4 2 12 2zm4.6 12.3c-.3.7-1.2 1.2-1.9 1.3-.5.1-1.1.1-3.3-.8-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.2 1.6z"/></svg></a>
@@ -90,12 +91,12 @@
       </div>
     </div>
     <div class="rail" id="tiles" tabindex="0" aria-label="Послуги, гортайте вбік">
-      <a href="#quiz" class="tile"><img src="../img/living.jpg" alt="" loading="lazy"><span class="tile__t">Квартири під ключ</span><span class="tile__d">Новобудови й вторинка: чорнові та чистові роботи</span></a>
-      <a href="#quiz" class="tile"><img src="../img/bedroom-2.jpg" alt="" loading="lazy"><span class="tile__t">Приватні будинки</span><span class="tile__d">Від фундаменту й каркаса до оздоблення</span></a>
-      <a href="#quiz" class="tile"><img src="../img/site-2.jpg" alt="" loading="lazy"><span class="tile__t">Комерція</span><span class="tile__d">Офіси, цехи, заклади, інженерні мережі</span></a>
-      <a href="#quiz" class="tile"><img src="../img/stone-texture.jpg" alt="" loading="lazy"><span class="tile__t">Фасади</span><span class="tile__d">Утеплення, оздоблення, балкони, протікання</span></a>
-      <a href="#quiz" class="tile"><img src="../img/site-1.jpg" alt="" loading="lazy"><span class="tile__t">Машинна штукатурка</span><span class="tile__d">Рівні стіни швидше і чистіше, ніж вручну</span></a>
-      <a href="#quiz" class="tile"><img src="../img/stone.jpg" alt="" loading="lazy"><span class="tile__t">Комплектація</span><span class="tile__d">Закупівля за кошторисом, доставка, зберігання</span></a>
+      <a href="#calc" class="tile"><img src="../img/living.jpg" alt="" loading="lazy"><span class="tile__t">Квартири під ключ</span><span class="tile__d">Новобудови й вторинка: чорнові та чистові роботи</span></a>
+      <a href="#calc" class="tile"><img src="../img/bedroom-2.jpg" alt="" loading="lazy"><span class="tile__t">Приватні будинки</span><span class="tile__d">Від фундаменту й каркаса до оздоблення</span></a>
+      <a href="#calc" class="tile"><img src="../img/site-2.jpg" alt="" loading="lazy"><span class="tile__t">Комерція</span><span class="tile__d">Офіси, цехи, заклади, інженерні мережі</span></a>
+      <a href="#calc" class="tile"><img src="../img/stone-texture.jpg" alt="" loading="lazy"><span class="tile__t">Фасади</span><span class="tile__d">Утеплення, оздоблення, балкони, протікання</span></a>
+      <a href="#calc" class="tile"><img src="../img/site-1.jpg" alt="" loading="lazy"><span class="tile__t">Машинна штукатурка</span><span class="tile__d">Рівні стіни швидше і чистіше, ніж вручну</span></a>
+      <a href="#calc" class="tile"><img src="../img/stone.jpg" alt="" loading="lazy"><span class="tile__t">Комплектація</span><span class="tile__d">Закупівля за кошторисом, доставка, зберігання</span></a>
     </div>
   </section>
 
@@ -213,81 +214,72 @@
   </section>
 
   <!-- КВІЗ -->
-  <section class="sec sec--lime" id="quiz">
-    <div class="wrap quiz">
-      <div class="quiz__intro">
+  <section class="sec sec--lime" id="calc">
+    <div class="wrap calc">
+      <div class="calc__intro">
         <h2 class="big">Скільки коштує <em>ваш ремонт</em></h2>
-        <p class="sec__sub">Чотири питання, і одразу побачите орієнтовну вартість та термін. Телефон не потрібен.</p>
+        <p class="sec__sub">Три натискання, і побачите суму. Телефон не потрібен.</p>
+        <ol class="path" id="path">
+          <li>Дізнайтеся ціну</li>
+          <li>Уточніть її під себе</li>
+          <li>Запишіться на безкоштовний огляд</li>
+        </ol>
       </div>
-
-      <form class="quiz__card" id="quizForm" novalidate>
-        <div class="quiz__bar" aria-hidden="true"><span id="quizBar"></span></div>
-        <p class="quiz__count" id="quizCount">Крок 1 з 5</p>
-
-        <fieldset class="q is-on" data-step="1">
-          <legend>Що ремонтуємо?</legend>
-          <div class="opts">
-            <label><input type="radio" name="object" value="Квартира"><span>Квартира</span></label>
-            <label><input type="radio" name="object" value="Будинок"><span>Будинок</span></label>
-            <label><input type="radio" name="object" value="Комерція"><span>Комерція</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="q" data-step="2">
-          <legend>У якому стані зараз?</legend>
-          <div class="opts">
-            <label><input type="radio" name="state" value="Голий бетон"><span>Голий бетон</span></label>
-            <label><input type="radio" name="state" value="Старий ремонт"><span>Старий ремонт</span></label>
-            <label><input type="radio" name="state" value="Чорнові готові"><span>Чорнові готові</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="q" data-step="3">
-          <legend>Яка площа?</legend>
-          <p class="area"><output id="areaOut">60</output> м²</p>
-          <input type="range" name="area" id="area" min="20" max="250" value="60" aria-label="Площа в квадратних метрах">
-        </fieldset>
-
-        <fieldset class="q" data-step="4">
-          <legend>Чи є дизайн-проєкт?</legend>
-          <div class="opts">
-            <label><input type="radio" name="design" value="Є"><span>Так, є</span></label>
-            <label><input type="radio" name="design" value="Потрібен"><span>Потрібна допомога</span></label>
-            <label><input type="radio" name="design" value="Не потрібен"><span>Не потрібен</span></label>
-          </div>
-        </fieldset>
-
-        <div class="result" id="quizResult" hidden>
-          <p class="result__label">Орієнтовна вартість робіт</p>
-          <p class="result__sum" id="resSum">—</p>
-          <ul class="result__facts">
-            <li><span>Термін</span><b id="resTerm">—</b></li>
-            <li><span>Об’єкт</span><b id="resObj">—</b></li>
-          </ul>
-          <p class="result__note">Демо-тарифи для макета: замінимо на реальні ціни Kabak Stroy. Матеріали рахуються окремо.</p>
-
-          <div class="result__lead" id="quizLead">
-            <p class="result__ask">Хочете детальний кошторис з матеріалами? Надішлемо безкоштовно.</p>
-            <div class="opts opts--sm">
-              <label><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
-              <label><input type="radio" name="channel" value="Viber"><span>Viber</span></label>
-              <label><input type="radio" name="channel" value="Дзвінок"><span>Дзвінок</span></label>
-            </div>
-            <div class="result__send">
-              <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+380" aria-label="Номер телефону">
-              <button type="submit" class="pill pill--lime">Надіслати</button>
-            </div>
-          </div>
-          <p class="result__ok" id="quizSent" hidden>Дякуємо! Детальний кошторис надішлемо протягом дня. <small>(Демо: дані нікуди не передаються.)</small></p>
-          <button type="button" class="result__again" id="quizAgain">Змінити відповіді</button>
+      <div class="calc__card" id="calcCard">
+        <!-- три питання -->
+        <div class="ask" id="ask">
+          <div class="ask__bar" id="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3 id="question" tabindex="-1"></h3>
+          <div class="answers" id="answers"></div>
+          <button type="button" class="link" id="back">Назад</button>
         </div>
 
-        <p class="quiz__err" id="quizErr" role="alert"></p>
-        <div class="quiz__nav">
-          <button type="button" class="pill pill--ghost" id="quizBack" hidden>Назад</button>
-          <button type="button" class="pill pill--lime" id="quizNext">Далі</button>
+        <!-- відповідь -->
+        <div class="res" id="res" hidden>
+          <div class="res__top">
+            <h3 id="resTitle" tabindex="-1"></h3>
+            <p class="res__sum" id="sum" aria-live="polite"></p>
+            <p class="res__less" id="less" hidden></p>
+          </div>
+          <p class="res__note" id="note"></p>
+
+          <details class="own" id="own">
+            <summary>
+              <span><b>Уточнити ціну під себе</b><small>Змініть площу й приберіть роботи, які не потрібні</small></span>
+            </summary>
+            <div class="tune">
+              <label for="area">Площа <output id="areaOut" for="area"></output></label>
+              <input type="range" id="area" min="20" max="200">
+              <p id="ceilingsLabel">Висота стель</p>
+              <div class="presets" id="ceilings" role="group" aria-labelledby="ceilingsLabel"></div>
+            </div>
+            <p class="own__h">Які роботи потрібні?</p>
+            <div id="bundles"></div>
+            <div class="size" id="furnitureSize" hidden>
+              <p class="size__note">Рахуємо меблі середнього класу: не найдешевші, але й не преміум. Точна ціна залежить від матеріалів і фурнітури: може бути нижчою або вищою.</p>
+              <label for="furnitureWidth">Ширина всіх меблів разом <output id="furnitureWidthOut" for="furnitureWidth"></output></label>
+              <input type="range" id="furnitureWidth" min="1" max="20" step="0.5">
+              <label for="furnitureHeight">Висота <output id="furnitureHeightOut" for="furnitureHeight"></output></label>
+              <input type="range" id="furnitureHeight" min="0.7" step="0.1">
+              <div class="presets">
+                <button type="button" data-gap="0">До стелі</button>
+                <button type="button" data-gap="0.5">Пів метра від стелі</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="cta">
+            <a id="tg" target="_blank" rel="noopener" class="pill pill--big cta__main"></a>
+            <div class="cta__alt">
+              <a id="viber" class="pill pill--ghost">Viber</a>
+              <a href="tel:+380972730299" class="pill pill--ghost">Подзвонити</a>
+            </div>
+            <p>Огляд безкоштовний. Після нього запишемо точну ціну в договорі, і вона не змінюється.</p>
+          </div>
+
+          <button type="button" class="link" id="again">Порахувати іншу квартиру</button>
         </div>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -367,10 +359,12 @@
 
 <div class="dock" id="dock">
   <a href="tel:+380972730299" class="dock__call" aria-label="Подзвонити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg></a>
-  <a href="#quiz" class="dock__go">Розрахувати вартість</a>
+  <a href="#calc" class="dock__go">Розрахувати вартість</a>
 </div>
 
-<script src="../v6/app.js" defer></script>
+<script src="app.js" defer></script>
+<script type="module" src="calc/app.js"></script>
+<script src="prices.js" defer></script>
 <script src="objects.js" defer></script>
 <script src="lightbox.js" defer></script>
 </body>

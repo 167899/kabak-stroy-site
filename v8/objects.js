@@ -1,5 +1,5 @@
 // Kabak Stroy, v8 — стрічки «Наші об’єкти»: перетягування мишею і неактивні стрілки на краях.
-// Самі стрілки гортає загальний код з ../v6/app.js (.arrows[data-for]).
+// Самі стрілки гортає загальний код з app.js (.arrows[data-for]).
 document.querySelectorAll('.obj__row').forEach(row => {
   const arrows = document.querySelector(`.arrows[data-for="${row.id}"]`);
   const [prev, next] = arrows ? arrows.querySelectorAll('button') : [];

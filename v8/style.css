@@ -54,6 +54,17 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
   .obj__t span { display: block; }
 }
 
+/* вартість, написана від руки прямо на фото; тінь у куті, щоб читалося на світлих стінах */
+.shot { position: relative; overflow: hidden; border-radius: 4px; }
+.price { position: absolute; padding: 18px 22px; font: 700 27px/1 "Caveat", cursive; color: #fff; pointer-events: none; text-shadow: 0 1px 6px rgba(1, 26, 19, .7); }
+.price::before { content: ""; position: absolute; z-index: -1; inset: -60px -90px; background: radial-gradient(closest-side, rgba(1, 26, 19, .7), rgba(1, 26, 19, .48) 55%, rgba(1, 26, 19, 0)); }
+.price b { display: block; margin-top: 2px; font-size: 44px; line-height: .95; color: var(--lime); white-space: nowrap; }
+.price svg { display: block; width: 100%; height: 12px; margin-top: 2px; fill: none; stroke: var(--lime); stroke-width: 2.5; stroke-linecap: round; }
+.price--tl { top: 0; left: 0; rotate: -4deg; }
+.price--tr { top: 0; right: 0; rotate: 4deg; }
+.price--bl { bottom: 0; left: 0; rotate: 4deg; }
+.price--br { bottom: 0; right: 0; rotate: -4deg; }
+
 /* стрілки і перетягування стрічок об’єктів */
 .obj__side { display: flex; align-items: center; gap: 20px; }
 .obj__arrows button { width: 46px; height: 46px; color: var(--white, #eef0e8); }
