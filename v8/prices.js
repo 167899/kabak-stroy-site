@@ -1,29 +1,23 @@
-// Kabak Stroy, v8 — вартість, написана від руки прямо на фото об’єктів. Ціна кожного об’єкта — один рядок тут.
+// Kabak Stroy, v8 — вартість, написана від руки прямо на фото об’єкта.
+// Ціна — за ВСЮ квартиру, тому напис лише один: на першому фото об’єкта, а не на кожній кімнаті.
 // УВАГА: суми орієнтовні, з нашого калькулятора (голий бетон, фарбовані стіни, без чистових матеріалів).
-// Перед публікацією замінити на реальні від клієнта. null — ціни ще немає, напис не показуємо.
+// Замінити на реальні від клієнта. Об’єкта немає в списку — напису немає.
 (() => {
   const PRICES = {
-    'obj-atmosfera': '≈ 1,3 млн грн',
-    'obj-zhemchuzhyna-54': '≈ 1,05 млн грн',
-    'obj-houses': null,
-    'obj-other': null,
+    'obj-atmosfera': { what: 'Уся квартира 161 м²', price: '≈ 1,3 млн грн', corner: 'tl' },
+    'obj-zhemchuzhyna-54': { what: 'Уся квартира 121 м²', price: '≈ 1,05 млн грн', corner: 'tl' },
   };
-  const EVERY = 3;                              // напис на кожному третьому фото, щоб не рябіло
-  const CORNERS = ['tl', 'br', 'tr', 'bl'];     // щоразу в іншому куті
 
-  for (const [id, price] of Object.entries(PRICES)) {
-    const row = document.getElementById(id);
-    if (!row || !price) continue;
-    row.dataset.price = `Вартість робіт ${price}`;   // підпис у перегляді на весь екран
-    row.querySelectorAll('figure').forEach((figure, i) => {
-      if (i % EVERY) return;
-      const shot = document.createElement('div');
-      shot.className = 'shot';
-      const img = figure.querySelector('img');
-      img.before(shot);
-      shot.append(img);
-      shot.insertAdjacentHTML('beforeend',
-        `<p class="price price--${CORNERS[(i / EVERY) % CORNERS.length]}">Вартість робіт<b>${price}</b><svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C40 3 78 4 112 6s62 1 85-3M30 12c40-4 84-4 128-2"/></svg></p>`);
-    });
+  for (const [id, { what, price, corner }] of Object.entries(PRICES)) {
+    const figure = document.querySelector(`#${id} figure`);
+    if (!figure) continue;
+    figure.dataset.price = `Вартість робіт під ключ, ${what.toLowerCase()}: ${price}`;   // підпис у перегляді на весь екран
+    const shot = document.createElement('div');
+    shot.className = 'shot';
+    const img = figure.querySelector('img');
+    img.before(shot);
+    shot.append(img);
+    shot.insertAdjacentHTML('beforeend',
+      `<p class="price price--${corner}">${what}<b>${price}</b><svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C40 3 78 4 112 6s62 1 85-3M30 12c40-4 84-4 128-2"/></svg><small>вартість робіт під ключ</small></p>`);
   }
 })();

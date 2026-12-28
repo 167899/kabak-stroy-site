@@ -22,7 +22,7 @@
     img.src = src.currentSrc || src.src;
     img.alt = src.alt;
     const text = fig.querySelector('figcaption')?.textContent || '';
-    cap.textContent = [title, text].filter(Boolean).join(' · ') + `  ${i + 1} / ${items.length}`;
+    cap.textContent = [title, text, fig.dataset.price].filter(Boolean).join(' · ') + `  ${i + 1} / ${items.length}`;
     // підвантажуємо сусіднє фото заздалегідь
     const next = items[(i + 1) % items.length].querySelector('img');
     if (next) new Image().src = next.src;
@@ -32,7 +32,6 @@
     items = [...group.querySelectorAll('figure')].filter(f => f.querySelector('img'));
     const h = group.closest('.obj')?.querySelector('.obj__t');
     title = h ? [h.firstChild.textContent, h.querySelector('span')?.textContent].map(t => t?.trim()).filter(Boolean).join(' · ') : '';
-    if (group.dataset.price) title += ` · ${group.dataset.price}`;
     show(items.indexOf(fig));
     box.showModal();
     document.documentElement.classList.add('lb-open');
