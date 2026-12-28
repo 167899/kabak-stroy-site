@@ -7,12 +7,12 @@
   box.className = 'lb';
   box.setAttribute('aria-label', 'Перегляд фото');
   box.innerHTML = `
-    <figure class="lb__fig"><img class="lb__img" alt=""><figcaption class="lb__cap"></figcaption></figure>
+    <figure class="lb__fig"><div class="shot lb__shot"><img class="lb__img" alt=""></div><figcaption class="lb__cap"></figcaption></figure>
     <button class="lb__btn lb__prev" type="button" aria-label="Попереднє фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="lb__btn lb__next" type="button" aria-label="Наступне фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="lb__btn lb__close" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
   document.body.append(box);
-  const img = box.querySelector('.lb__img'), cap = box.querySelector('.lb__cap');
+  const shot = box.querySelector('.lb__shot'), img = box.querySelector('.lb__img'), cap = box.querySelector('.lb__cap');
 
   let items = [], i = 0, title = '';
 
@@ -21,8 +21,12 @@
     const fig = items[i], src = fig.querySelector('img');
     img.src = src.currentSrc || src.src;
     img.alt = src.alt;
+    // вартість, написана на фото, лишається на фото і в повному розмірі
+    shot.querySelector('.price')?.remove();
+    const price = fig.querySelector('.price');
+    if (price) shot.append(price.cloneNode(true));
     const text = fig.querySelector('figcaption')?.textContent || '';
-    cap.textContent = [title, text, fig.dataset.price].filter(Boolean).join(' · ') + `  ${i + 1} / ${items.length}`;
+    cap.textContent = [title, text].filter(Boolean).join(' · ') + `  ${i + 1} / ${items.length}`;
     // підвантажуємо сусіднє фото заздалегідь
     const next = items[(i + 1) % items.length].querySelector('img');
     if (next) new Image().src = next.src;

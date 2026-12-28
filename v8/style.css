@@ -86,7 +86,11 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 .lb::backdrop { background: rgba(0, 0, 0, .6); }
 .lb[open] { display: grid; place-items: center; }
 .lb__fig { display: grid; justify-items: center; gap: 14px; max-width: calc(100vw - 160px); pointer-events: none; }
-.lb__img { max-width: 100%; max-height: calc(100svh - 110px); width: auto; height: auto; object-fit: contain; border-radius: 4px; user-select: none; }
+.lb__shot { width: fit-content; }
+.lb .price { padding: 26px 32px; font-size: clamp(27px, 2.6vw, 38px); }
+.lb .price b { font-size: clamp(44px, 4.4vw, 66px); }
+.lb .price small { font-size: clamp(24px, 2.3vw, 34px); }
+.lb__img { display: block; max-width: calc(100vw - 160px); max-height: calc(100svh - 110px); width: auto; height: auto; object-fit: contain; border-radius: 4px; user-select: none; }
 .lb__cap { font-size: 15px; color: rgba(238, 240, 232, .75); text-align: center; white-space: pre; }
 .lb__btn { position: absolute; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(238, 240, 232, .3); background: rgba(1, 14, 10, .5); color: inherit; display: grid; place-items: center; cursor: pointer; transition: border-color .2s, color .2s; }
 .lb__btn:hover { border-color: var(--lime); color: var(--lime); }
@@ -97,7 +101,9 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 html.lb-open { overflow: hidden; }
 @media (max-width: 640px) {
   .lb__fig { max-width: 100vw; }
-  .lb__img { max-height: calc(100svh - 150px); border-radius: 0; }
+  .lb__shot { border-radius: 0; }
+  .lb .price { padding: 20px 22px; }
+  .lb__img { max-width: 100vw; max-height: calc(100svh - 150px); border-radius: 0; }
   .lb__cap { white-space: normal; padding: 0 16px; font-size: 14px; }
   .lb__prev, .lb__next { top: auto; bottom: 20px; transform: none; width: 50px; height: 50px; }
   .lb__prev { left: calc(50% - 62px); }

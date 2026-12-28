@@ -1,6 +1,6 @@
 // Калькулятор на сторінці v8: три питання → сума. Математика — в engine.js, ціни й норми — в prices.js.
-import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD, PHONE } from './prices.js';
-import { estimate } from './engine.js';
+import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD, PHONE } from './prices.js?v=20261229-0042';
+import { estimate } from './engine.js?v=20261229-0042';
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('uk-UA');
