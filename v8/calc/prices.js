@@ -93,5 +93,3 @@ export const NORMS = {
 
 // Вилка навколо розрахованої суми.
 export const SPREAD = { from: 0.9, to: 1.15 };
-
-export const PHONE = '+380972730299';

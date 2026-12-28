@@ -1,6 +1,7 @@
 // Калькулятор на сторінці v8: три питання → сума. Математика — в engine.js, ціни й норми — в prices.js.
-import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD, PHONE } from './prices.js?v=20261229-0115-2';
-import { estimate } from './engine.js?v=20261229-0115-2';
+import { FLATS, BUNDLES, EXTRAS, CEILINGS, USD } from './prices.js?v=20261229-0128-10';
+import { estimate } from './engine.js?v=20261229-0128-10';
+import { initLead } from './lead.js?v=20261229-0128-10';
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('uk-UA');
@@ -27,6 +28,7 @@ let choice = {};                                   // увімкнені/вим�
 let extras = {};                                   // { design, furniture }: чи додані в суму
 let changes = {};                                  // на скільки людина змінила кількість кнопками − і +
 let ceiling = CEILINGS[0];
+let summary = '';                                  // останній розрахунок словами, іде в заявку
 const furniture = { width: 0, height: ceiling.height };   // м, задає людина бігунками
 let rate = USD.fallback;
 
@@ -125,7 +127,7 @@ function render() {
   paintRow('design', design, `від $${nf.format(design.usd)} за проєкт на всю квартиру ${area} м²`, `від ${rounded(design.sum)}`);
   paintRow('furniture', cabinets, `середня ціна за якісні меблі: ${nf.format(cabinets.m2)} м² × $${EXTRAS.furniture.usdPerM2}`, `≈ ${rounded(cabinets.sum)}`);
   paintFurniture(cabinets.on);
-  renderLinks(e, range, about);
+  summary = summarize(e, range, about);
 }
 
 const unitForm = new Intl.PluralRules('uk-UA');
@@ -251,24 +253,23 @@ fetch(USD.url)
   })
   .catch(() => {});   // НБУ недоступний: рахуємо за запасним курсом
 
-function renderLinks(e, range, about) {
+// розрахунок словами, для менеджера
+function summarize(e, range, about) {
   const label = key => STEPS.find(s => s.key === key).options.find(o => o.value === answers[key]).label;
-  const text = [
-    'Добрий день! Хочу замовити безкоштовний огляд.',
+  return [
     about,
     `Зараз: ${label('state').toLowerCase()}. Стіни: ${label('finish').toLowerCase()}`,
     `Розрахунок на сайті: ${range}`,
     `У розрахунку: ${[...e.bundles, ...e.extras].filter(b => b.on)
       .map(b => b.name.toLowerCase() + (steppers[b.id] ? ` ${amount(b)}` : '') + (b.id === 'furniture' ? ` ${metres(furniture.width)} завширшки, ${metres(furniture.height)} заввишки` : '')).join(', ')}`,
   ].join('\n');
-  $('tg').href = `https://t.me/${PHONE}?text=${encodeURIComponent(text)}`;
-  $('viber').href = `viber://chat?number=${encodeURIComponent(PHONE)}&draft=${encodeURIComponent(text)}`;
 }
 
 $('own').addEventListener('toggle', () => { $('less').hidden = !$('own').open; });
 
 $('area').addEventListener('input', render);
 $('back').addEventListener('click', () => ask(step - 1));
-$('again').addEventListener('click', () => { answers = {}; ask(0); });
+const lead = initLead($('lead'), $('leadSent'), () => summary);
+$('again').addEventListener('click', () => { answers = {}; lead.reset(); ask(0); });
 
 ask(0, false);

@@ -46,14 +46,25 @@
 .calc input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--accent); }
 .calc input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--accent); }
 
-.calc .cta { margin-top: 12px; display: grid; gap: 8px; }
-.calc .cta__main { background: var(--text); color: var(--bg); min-height: 56px; }
-.calc .cta__main:hover { opacity: .9; }
-.calc .own[open] + .cta { margin-top: 24px; }
-.calc .own[open] + .cta .cta__main { background: var(--accent); color: var(--on-accent); }
-.calc .cta__alt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.calc .cta p { margin-top: 4px; font-size: 15px; color: var(--muted); }
-.calc .cta .cta__hint { margin: 0 0 8px; text-align: center; }
+/* запис на огляд: ім’я, телефон і одна кнопка, заявка йде менеджерам через бота */
+.calc .cta { margin-top: 26px; }
+.calc .cta__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.calc .cta label { display: block; font-weight: 600; font-size: 17px; }
+.calc .cta__fields input { width: 100%; min-height: 56px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--muted); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: 19px; }
+.calc .cta__fields input::placeholder { color: var(--muted); opacity: 1; }
+.calc .cta__fields input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
+.calc .cta__fields input[aria-invalid="true"] { border: 2px solid var(--accent-text); }
+.calc .cta .cta__trap { position: absolute; left: -9999px; }
+.calc .cta .pill { width: 100%; margin-top: 10px; line-height: 1.3; text-wrap: balance; background: var(--text); color: var(--bg); }
+.calc .cta .pill:hover { background: var(--accent); color: var(--on-accent); }
+.calc .cta .pill:disabled { opacity: .6; cursor: progress; }
+.calc .cta p { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.calc .cta .cta__error { color: var(--text); font-weight: 600; }
+.calc .cta__sent { padding: 18px 20px; border: 1px solid var(--accent-text); border-radius: 6px; outline: none; }
+.calc .cta__sent h4 { font: 600 24px/1.2 var(--display); color: var(--accent-text); }
+.calc .cta__ask { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 14px; font-size: 15px; color: var(--muted); }
+.calc .cta__ask a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--text); text-underline-offset: 4px; }
+.calc .cta__ask svg { width: 18px; height: 18px; fill: currentColor; }
 
 /* головна дія після ціни: уточнити під себе */
 .calc .own { margin-top: 18px; }
@@ -104,6 +115,8 @@
   .calc .pick { gap: 12px; }
   .calc .pick b { font-size: 15px; max-width: 104px; }
   .calc .presets button { padding: 8px 10px; }
+  .calc .cta__ask { gap: 0 14px; justify-content: space-between; }
+  .calc .cta__ask span { flex-basis: 100%; }
   .calc .stepper { gap: 4px; padding-left: 36px; }
   .calc .stepper span { min-width: 0; font-size: 13px; }
   .calc .stepper output { min-width: 64px; }

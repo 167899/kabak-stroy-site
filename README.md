@@ -68,3 +68,11 @@ python3 -m http.server 8000
 ```bash
 sed -i '' -E "s/\?v=[0-9-]+/?v=$(date +%Y%m%d-%H%M)/" v8/index.html v8/calc/app.js v8/calc/engine.js
 ```
+
+## Заявки в Telegram
+
+Форма калькулятора (`v8/calc/lead.js`) надсилає ім’я, телефон і розрахунок у `v8/lead.php`, а він — боту в групу менеджерів.
+Потрібен хостинг із PHP: на GitHub Pages форма пише, що це демо-версія, і нічого не надсилає.
+
+1. Створити бота в @BotFather, додати його в групу менеджерів.
+2. На хостингу скопіювати `lead-config.example.php` у `lead-config.php`, вписати токен і номер групи. У git цей файл не потрапляє.

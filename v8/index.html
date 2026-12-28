@@ -15,11 +15,11 @@
   <link rel="preload" as="image" href="../img/kitchen-1.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@500;600;700&family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
   <!-- ?v= — номер оновлення: міняти разом в усіх файлах v8 (команда в README), інакше браузер змішає старі стилі з новими скриптами -->
-  <link rel="stylesheet" href="base.css?v=20261229-0115-2">
-  <link rel="stylesheet" href="style.css?v=20261229-0115-2">
-  <link rel="stylesheet" href="calc/style.css?v=20261229-0115-2">
-  <link rel="stylesheet" href="themes.css?v=20261229-0115-2">
-  <script src="themes.js?v=20261229-0115-2"></script>
+  <link rel="stylesheet" href="base.css?v=20261229-0128-10">
+  <link rel="stylesheet" href="style.css?v=20261229-0128-10">
+  <link rel="stylesheet" href="calc/style.css?v=20261229-0128-10">
+  <link rel="stylesheet" href="themes.css?v=20261229-0128-10">
+  <script src="themes.js?v=20261229-0128-10"></script>
 </head>
 <body id="top">
 
@@ -225,7 +225,7 @@
         <ol class="path" id="path">
           <li>Дізнайтеся ціну</li>
           <li>Уточніть її під себе</li>
-          <li>Замовте безкоштовний огляд</li>
+          <li>Запишіться на безкоштовний огляд</li>
         </ol>
       </div>
       <div class="calc__card" id="calcCard">
@@ -272,13 +272,28 @@
           </details>
 
           <div class="cta">
-            <a id="tg" target="_blank" rel="noopener" class="pill pill--big cta__main">Замовити безкоштовний огляд</a>
-            <p class="cta__hint">Відкриється Telegram компанії Kabak Stroy. Ваш розрахунок уже буде в повідомленні.</p>
-            <div class="cta__alt">
-              <a id="viber" class="pill pill--ghost">Viber</a>
-              <a href="tel:+380972730299" class="pill pill--ghost">Подзвонити</a>
+            <form id="lead" novalidate>
+              <div class="cta__fields">
+                <label>Ваше ім’я
+                  <input type="text" name="name" autocomplete="given-name" maxlength="60" aria-describedby="leadError"></label>
+                <label>Телефон
+                  <input type="tel" name="phone" autocomplete="tel" placeholder="067 123 45 67" aria-describedby="leadError"></label>
+              </div>
+              <input type="text" name="website" class="cta__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p id="leadError" class="cta__error" role="alert" hidden></p>
+              <button type="submit" class="pill pill--big">Записатися на безкоштовний огляд та прорахунок</button>
+              <p>Попередній прорахунок буде відправлено нашим менеджерам, після чого ми з вами зв’яжемося.</p>
+            </form>
+            <div id="leadSent" class="cta__sent" tabindex="-1" hidden>
+              <h4>Заявку надіслано</h4>
+              <p>Менеджер уже має ваш прорахунок і зв’яжеться з вами.</p>
             </div>
-            <p>Після огляду запишемо точну ціну в договорі, і вона не змінюється.</p>
+            <div class="cta__ask">
+              <span>Є запитання?</span>
+              <a href="https://t.me/+380972730299" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5zM9 14.1l9-5.7c.4-.3.8-.1.5.2l-7.7 7-.3 3.2z"/></svg>Telegram</a>
+              <a href="viber://chat?number=%2B380972730299"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.6 2 3 5.1 3 10.4c0 2.9 1 5 2.9 6.4V21c0 .5.5.7.9.4l2.8-2.4c.8.1 1.6.2 2.4.2 5.4 0 9-3.1 9-8.4S17.4 2 12 2zm4.6 12.3c-.3.7-1.2 1.2-1.9 1.3-.5.1-1.1.1-3.3-.8-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.2 1.6z"/></svg>Viber</a>
+              <a href="tel:+380972730299"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>Подзвонити</a>
+            </div>
           </div>
 
           <button type="button" class="link" id="again">Порахувати іншу квартиру</button>
@@ -367,10 +382,10 @@
   <a href="#calc" class="dock__go">Розрахувати вартість</a>
 </div>
 
-<script src="app.js?v=20261229-0115-2" defer></script>
-<script type="module" src="calc/app.js?v=20261229-0115-2"></script>
-<script src="prices.js?v=20261229-0115-2" defer></script>
-<script src="objects.js?v=20261229-0115-2" defer></script>
-<script src="lightbox.js?v=20261229-0115-2" defer></script>
+<script src="app.js?v=20261229-0128-10" defer></script>
+<script type="module" src="calc/app.js?v=20261229-0128-10"></script>
+<script src="prices.js?v=20261229-0128-10" defer></script>
+<script src="objects.js?v=20261229-0128-10" defer></script>
+<script src="lightbox.js?v=20261229-0128-10" defer></script>
 </body>
 </html>
