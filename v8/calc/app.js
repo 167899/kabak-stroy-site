@@ -25,7 +25,7 @@ let answers = {};
 let step = 0;
 let choice = {};                                   // увімкнені/вимкнені людиною пакети робіт
 let extras = {};                                   // { design, furniture }: чи додані в суму
-let amounts = {};                                  // метри, змінені кнопками − і +
+let amounts = {};                                  // кількості, змінені кнопками − і +
 let ceiling = CEILINGS[0];
 const furniture = { width: 0, height: ceiling.height };   // м, задає людина бігунками
 let rate = USD.fallback;
@@ -114,7 +114,7 @@ function render() {
   BUNDLES.forEach(({ id }) => { rows[id].label.hidden = !e.bundles.some(b => b.id === id); });
   for (const b of e.bundles) {
     paintRow(b.id, b, describe(b), `≈ ${rounded(b.sum)}`);
-    paintStepper(b.id, b.on, b.works[0].qty);
+    paintStepper(b.id, b.on, b.works[0]);
   }
   const [design, cabinets] = e.extras;
   paintRow('design', design, `від $${nf.format(design.usd)} за проєкт на всю квартиру ${area} м²`, `від ${rounded(design.sum)}`);
@@ -123,6 +123,11 @@ function render() {
   renderLinks(e, range, about);
 }
 
+const unitForm = new Intl.PluralRules('uk-UA');
+const amount = ({ qty, unit }) => {
+  const word = Array.isArray(unit) ? unit[{ one: 0, few: 1 }[unitForm.select(qty)] ?? 2] : unit;
+  return `${qty}\u00a0${word}`;
+};
 const metres = n => `${nf.format(n)} м`;
 function paintFill(range) {
   range.style.setProperty('--fill', `${(range.value - range.min) / (range.max - range.min) * 100}%`);
@@ -132,7 +137,8 @@ const rounded = n => uah(Math.round(n / 500) * 500);
 
 function describe(bundle) {
   if (bundle.id === 'finish' && answers.finish === 'unknown') return 'шпаклівка й оздоблення, середня ціна двох варіантів';
-  return bundle.works.map(w => (w.whole ? w.name : `${w.name}: ${w.qty} ${w.unit}`.trim())).join(', ');
+  const countBelow = bundle.on && steppers[bundle.id];   // кількість уже видно біля кнопок − і +
+  return bundle.works.map(w => (w.whole || countBelow ? w.name : `${w.name}: ${amount(w)}`)).join(', ');
 }
 
 // ---------- рядки з галочками: створюємо один раз, далі лише оновлюємо ----------
@@ -161,30 +167,31 @@ function paintRow(id, { name, on }, what, price) {
   r.price.textContent = price;
 }
 
-// Кнопки − і + під рядком: для робіт, де метри залежать від бажання людини.
+// Кнопки − і + під рядком: людина знає, скільки їй треба дверей, розеток чи метрів.
 const steppers = {};
-function addStepper(id, hint) {
+function addStepper({ id, name, adjustable: { hint, step } }) {
   const box = document.createElement('div');
   box.className = 'stepper';
-  box.innerHTML = `<span>${hint}</span><button type="button" aria-label="Менше">−</button><output aria-live="polite"></output><button type="button" aria-label="Більше">+</button>`;
+  box.innerHTML = `<span>${hint}</span><button type="button" aria-label="${name}: менше">−</button><output aria-live="polite"></output><button type="button" aria-label="${name}: більше">+</button>`;
   const [less, more] = box.querySelectorAll('button');
-  const change = by => { amounts[id] = Math.min(150, Math.max(1, steppers[id].value + by)); render(); };
-  less.addEventListener('click', () => change(-1));
-  more.addEventListener('click', () => change(1));
+  const set = n => { amounts[id] = Math.min(300, Math.max(1, n)); render(); };
+  // з кроком 5 рухаємось круглими числами: 56 → 60 → 65 або 56 → 55 → 50
+  less.addEventListener('click', () => set((Math.ceil(steppers[id].value / step) - 1) * step));
+  more.addEventListener('click', () => set((Math.floor(steppers[id].value / step) + 1) * step));
   $('bundles').append(box);
   steppers[id] = { box, out: box.querySelector('output'), value: 0 };
 }
-function paintStepper(id, on, value) {
+function paintStepper(id, on, work) {
   const s = steppers[id];
   if (!s) return;
-  s.value = value;
+  s.value = work.qty;
   s.box.hidden = !on;
-  s.out.textContent = `${value} м²`;
+  s.out.textContent = amount(work);
 }
 
 BUNDLES.forEach(b => {
   addRow(b.id, on => { choice[b.id] = on; });
-  if (b.adjustable) addStepper(b.id, 'Скільки метрів');
+  if (b.adjustable) addStepper(b);
 });
 Object.keys(EXTRAS).forEach(id => addRow(id, on => { extras[id] = on; }));
 
@@ -242,7 +249,7 @@ function renderLinks(e, range, about) {
     `Зараз: ${label('state').toLowerCase()}. Стіни: ${label('finish').toLowerCase()}`,
     `Розрахунок на сайті: ${range}`,
     `У розрахунку: ${[...e.bundles, ...e.extras].filter(b => b.on)
-      .map(b => b.name.toLowerCase() + (b.id === 'furniture' ? ` ${metres(furniture.width)} завширшки, ${metres(furniture.height)} заввишки` : '')).join(', ')}`,
+      .map(b => b.name.toLowerCase() + (steppers[b.id] ? ` ${amount(b.works[0])}` : '') + (b.id === 'furniture' ? ` ${metres(furniture.width)} завширшки, ${metres(furniture.height)} заввишки` : '')).join(', ')}`,
   ].join('\n');
   $('tg').href = `https://t.me/${PHONE}?text=${encodeURIComponent(text)}`;
   $('viber').href = `viber://chat?number=${encodeURIComponent(PHONE)}&draft=${encodeURIComponent(text)}`;

@@ -2,7 +2,7 @@
 
 // Те, що бачить людина: зрозумілі пакети.
 // states — у якому стані квартири пакет увімкнено одразу (немає — завжди), only — у якому його взагалі показувати,
-// adjustable — людина може змінити метри кнопками − і +.
+// adjustable — кількість можна змінити кнопками − і +: hint — підпис, step — на скільки за одне натискання.
 export const BUNDLES = [
   { id: 'demolition', name: 'Демонтаж старого ремонту', only: ['old'] },
   { id: 'screed',    name: 'Стяжка підлоги', states: ['bare', 'old'] },
@@ -11,15 +11,17 @@ export const BUNDLES = [
   { id: 'tile',      name: 'Плитка в санвузлі й на кухні' },
   { id: 'ceiling',   name: 'Натяжна стеля' },
   { id: 'floor',     name: 'Ламінат і плінтуси' },
-  { id: 'doors',     name: 'Міжкімнатні двері' },
-  { id: 'electric',  name: 'Електрика', states: ['bare', 'old'] },
-  { id: 'plumbing',  name: 'Сантехніка', states: ['bare', 'old'] },
+  { id: 'doors',     name: 'Міжкімнатні двері', adjustable: { hint: 'Кількість', step: 1 } },
+  { id: 'electric',  name: 'Електрика', states: ['bare', 'old'], adjustable: { hint: 'Кількість', step: 5 } },
+  { id: 'plumbing',  name: 'Сантехніка', states: ['bare', 'old'], adjustable: { hint: 'Кількість', step: 1 } },
   { id: 'auxiliary', name: 'Підсобні роботи' },
-  { id: 'warmFloor', name: 'Тепла підлога', states: [], adjustable: true },
-  { id: 'drywall',   name: 'Гіпсокартон', states: [], adjustable: true },
+  { id: 'warmFloor', name: 'Тепла підлога', states: [], adjustable: { hint: 'Кількість', step: 1 } },
+  { id: 'drywall',   name: 'Гіпсокартон', states: [], adjustable: { hint: 'Кількість', step: 1 } },
 ];
 
 // Розцінки прораба «робота з чорновими матеріалами», грн за одиницю. measure — обсяг, який рахує engine.js.
+const POINTS = ['точка', 'точки', 'точок'];   // форми для 1, 2–4, 5 і більше
+
 // whole — ціна за весь об'єкт: кількість людині не показуємо.
 export const WORKS = [
   { bundle: 'demolition', name: 'уся квартира',           unit: 'м²',  price: 350,   measure: 'floor' },
@@ -36,8 +38,8 @@ export const WORKS = [
   { bundle: 'floor',     name: 'ламінат',                 unit: 'м²',  price: 450,   measure: 'dryFloor' },
   { bundle: 'floor',     name: 'плінтуси',                unit: 'м',   price: 350,   measure: 'skirting' },
   { bundle: 'doors',     name: 'монтаж',                  unit: 'шт',  price: 2800,  measure: 'doors' },
-  { bundle: 'electric',  name: 'точок на розетки, вимикачі й світло', unit: '', price: 650,  measure: 'electric' },
-  { bundle: 'plumbing',  name: 'точок на воду й каналізацію', unit: '', price: 4500, measure: 'plumbing' },
+  { bundle: 'electric',  name: 'розетки, вимикачі, світло', unit: POINTS, price: 650,  measure: 'electric' },
+  { bundle: 'plumbing',  name: 'виводи води й каналізації', unit: POINTS, price: 4500, measure: 'plumbing' },
   { bundle: 'auxiliary', name: 'на весь об’єкт',          unit: '',    price: 30000, measure: 'auxiliary', whole: true },
   { bundle: 'warmFloor', name: 'санвузол або кухня',      unit: 'м²',  price: 850,   measure: 'bathFloor' },
   { bundle: 'drywall',   name: 'ніші, короби, перегородки', unit: 'м²', price: 1100, measure: 'drywall' },

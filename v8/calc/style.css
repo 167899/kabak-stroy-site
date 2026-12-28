@@ -74,7 +74,7 @@
 .calc .stepper span { margin-right: auto; color: var(--muted); }
 .calc .stepper button { width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--card); font-size: 22px; line-height: 1; touch-action: manipulation; }
 .calc .stepper button:hover { border-color: var(--lime); }
-.calc .stepper output { min-width: 56px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.calc .stepper output { min-width: 74px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .calc .size { padding: 4px 0 18px 38px; }
 .calc .size label { font-size: 15px; }

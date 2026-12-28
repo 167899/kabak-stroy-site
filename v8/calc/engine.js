@@ -34,7 +34,7 @@ export function measure({ area, rooms, baths, finish, height }) {
 }
 
 // choice: { [bundleId]: boolean } — що людина сама ввімкнула або вимкнула
-// amounts: { [bundleId]: м² } — метри, які людина змінила сама
+// amounts: { [bundleId]: число } — кількість (м², шт, точки), яку людина змінила сама
 function bundlesFor(params, choice, amounts) {
   const volumes = measure(params);
   return BUNDLES.filter(b => !b.only || b.only.includes(params.state)).map(b => {
