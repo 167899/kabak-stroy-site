@@ -1,7 +1,7 @@
 // Калькулятор на сторінці v8: кілька питань → сума. Математика — в engine.js, ціни й норми — в prices.js.
-import { PLACES, BUNDLES, WORKS, EXTRAS, CEILINGS, NORMS, USD } from './prices.js?v=20261229-0323-41';
-import { estimate, setCount, setOn } from './engine.js?v=20261229-0323-41';
-import { initLead } from './lead.js?v=20261229-0323-41';
+import { PLACES, BUNDLES, WORKS, EXTRAS, CEILINGS, NORMS, USD } from './prices.js?v=20261229-0352-42';
+import { estimate, setCount, setOn } from './engine.js?v=20261229-0352-42';
+import { initLead } from './lead.js?v=20261229-0352-42';
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('uk-UA');
@@ -183,7 +183,9 @@ function explainCount({ id, onWalls }, isTiled, { kitchen = true }) {
   if (id === 'floor') return isTiled('floorTile') ? 'Підлога, де немає плитки' : '';
   if (!onWalls) return '';
   const tiles = id === 'plaster' ? ', разом зі стінами під плитку' : ', без стін під плитку';
-  return `Площа всіх стін, а не підлоги${isTiled('wallTile') ? tiles : ''}`;
+  // у житлі є перегородки, тож стін виходить удвічі більше, ніж в одному залі такої ж площі
+  const walls = kitchen ? 'Площа стін усіх кімнат, кухні, коридору, перегородки з обох боків' : 'Площа всіх стін, а не підлоги';
+  return `${walls}${isTiled('wallTile') ? tiles : ''}`;
 }
 
 // підсобні: людина має бачити, за який обсяг ця ціна

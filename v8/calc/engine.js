@@ -1,5 +1,5 @@
 // Розрахунок без прив'язки до сторінки: параметри приміщення → обсяги → суми.
-import { BUNDLES, WORKS, EXTRAS, NORMS as N, SPREAD } from './prices.js?v=20261229-0323-41';
+import { BUNDLES, WORKS, EXTRAS, NORMS as N, SPREAD } from './prices.js?v=20261229-0352-42';
 
 const PAINT_SHARE = { wallpaper: 0, unknown: 0.5, paint: 1 };
 
