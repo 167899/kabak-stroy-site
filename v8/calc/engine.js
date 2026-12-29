@@ -1,61 +1,144 @@
-// Розрахунок без прив'язки до сторінки: параметри квартири → обсяги → суми.
-import { BUNDLES, WORKS, EXTRAS, NORMS as N, SPREAD } from './prices.js?v=20261229-0134-15';
+// Розрахунок без прив'язки до сторінки: параметри приміщення → обсяги → суми.
+import { BUNDLES, WORKS, EXTRAS, NORMS as N, SPREAD } from './prices.js?v=20261229-0310-40';
 
 const PAINT_SHARE = { wallpaper: 0, unknown: 0.5, paint: 1 };
 
-export function measure({ area, rooms, baths, finish, height }) {
+// tiles — скільки м² стін і підлоги під плиткою. Фарбуємо й стелимо ламінат там, де її немає;
+// штукатурка й стяжка від плитки не залежать.
+export function measure({
+  area, rooms, finish, height, kitchen = true, floors = 1, electricPerM2 = N.electricPerM2, bathOptional = false,
+  areaPerBath, baths = Math.min(3, Math.max(1, Math.round(area / areaPerBath))),
+  tiles = { walls: 0, floor: 0 },
+}) {
   // Стіни: rooms кімнат + кухня + коридор + санвузли; що більше приміщень, то більше стін.
-  const spaces = rooms + 2 + baths;
+  // Без кухні — це один зал (магазин, гараж); кожен наступний поверх додає хол зі сходами.
+  const spaces = rooms + (kitchen ? 2 : 1) + (bathOptional ? 0 : baths) + floors - 1;
   const perimeter = N.perimeterFactor * Math.sqrt(area * spaces);
   const wallOf = (metres, high) => metres * high * (1 - N.openings);
 
   const bathFloor = N.bathArea * baths;
   const bathPerimeter = N.perimeterFactor * Math.sqrt(N.bathArea) * baths;
-  const walls = wallOf(perimeter, height);
-  const bathWalls = wallOf(bathPerimeter, Math.min(height, N.tileHeight));
-  const dryWalls = walls - bathWalls;
+  const walls = Math.round(wallOf(perimeter, height));
+  const dryWalls = Math.max(0, walls - tiles.walls);
+  const dryFloor = Math.max(0, area - tiles.floor);
   const doors = rooms + baths;
+  // плінтуси: по периметру сухих кімнат, пропорційно до ламінату в них
+  const [dryArea, dryPerimeter] = bathOptional
+    ? [area, perimeter]
+    : [area - bathFloor, perimeter - bathPerimeter - doors * N.doorWidth * 2];
   return {
     floor: area,
     bathFloor,
+    floorTile: bathFloor,
     drywall: N.drywallStart,
     auxiliary: Math.max(1, area / N.auxiliaryUpTo),
     walls,
     dryWalls,
     paint: dryWalls * PAINT_SHARE[finish],
     wallpaper: dryWalls * (1 - PAINT_SHARE[finish]),
-    tile: bathWalls + bathFloor + N.apronArea,
-    waterproof: bathFloor + N.wetZoneWall * baths,
-    dryFloor: area - bathFloor,
-    skirting: perimeter - bathPerimeter - doors * N.doorWidth * 2,
+    wallTile: wallOf(bathPerimeter, Math.min(height, N.tileHeight)) + (kitchen ? N.apronArea : 0),
+    wetWalls: N.wetZoneWall * baths,
+    dryFloor,
+    skirting: Math.max(0, dryPerimeter) * dryFloor / dryArea,
+    spots: area * N.spotsPerM2,
+    cornice: N.corniceWidth * Math.max(1, rooms + (kitchen ? 1 : 0)),
     doors,
-    electric: area * N.electricPerM2,
-    plumbing: N.plumbingPerBath * baths + N.plumbingKitchen,
+    electric: area * electricPerM2,
+    plumbing: N.plumbingPerBath * baths + (kitchen ? N.plumbingKitchen : 0),
   };
 }
+
+// Кількість пакета: base — наш розрахунок, qty — після кнопок − і +, max — межа здорового глузду.
+// base 0 — усе під плиткою: фарбувати нічого, а ламінат можна повернути, забравши плитку (див. setCount).
+function countOf({ id, count }, volumes, changes) {
+  if (!count) return { base: 1, qty: 1, max: 1 };
+  const base = Math.round(volumes[count.measure]);
+  const limits = Object.entries(count.max).map(([m, times]) => Math.round(volumes[m] * times));
+  const max = Math.max(base, Math.min(...limits));
+  if (!base) return { base, qty: 0, max: id === 'floor' ? max : 0 };
+  return { base, max, qty: Math.min(max, Math.max(1, base + (changes[id] ?? 0))) };
+}
+
+// Людина ввела нову кількість. Підлога одна на двох: ламінат забирає метри в плитки, а плитка — в ламінату
+// (спершу ті, які людина вже звільнила кнопкою −). Повертає нові { choice, changes }.
+export function setCount(bundles, { choice, changes }, id, wanted) {
+  const find = key => bundles.find(b => b.id === key);
+  const { base, qty, max } = find(id);
+  const n = Math.min(max, Math.max(1, wanted));
+  const next = { choice: { ...choice }, changes: { ...changes, [id]: n - base } };
+  if (id === 'floor' && n > base) {
+    const tile = find('floorTile');
+    const left = max - n;
+    next.changes.floor = 0;
+    if (left > 0) next.changes.floorTile = left - tile.base;
+    else next.choice.floorTile = false;
+  }
+  if (id === 'floorTile' && n > qty) next.changes.floor = giveBack(changes, n - qty);
+  return next;
+}
+export function setOn(bundles, { choice, changes }, id, on) {
+  const next = { choice: { ...choice, [id]: on }, changes: { ...changes } };
+  if (id === 'floorTile' && on) next.changes.floor = giveBack(changes, bundles.find(b => b.id === id).qty);
+  return next;
+}
+const giveBack = ({ floor = 0 }, m2) => (floor < 0 ? Math.min(0, floor + m2) : floor);
 
 // choice: { [bundleId]: boolean } — що людина сама ввімкнула або вимкнула
 // changes: { [bundleId]: число } — на скільки людина збільшила (+) чи зменшила (−) нашу кількість.
 // Саме різниця, а не нове число: «мінус 5 м² за шафою» лишається правильним, коли змінили площу квартири.
 function bundlesFor(params, choice, changes) {
-  const volumes = measure(params);
-  return BUNDLES.filter(b => !b.only || b.only.includes(params.state)).map(b => {
-    const base = b.count ? Math.round(volumes[b.count.measure]) : 1;
-    const qty = b.count ? Math.max(1, base + (changes[b.id] ?? 0)) : 1;
+  const { state, finish, off = [] } = params;
+  const isUsual = b => !off.includes(b.id) && (!b.states || b.states.includes(state));   // увімкнено без участі людини
+  const isOn = b => choice[b.id] ?? isUsual(b);
+
+  const untiled = measure(params);
+  const tilesWhen = (isIncluded, amounts) => {
+    const m2 = id => {
+      const bundle = BUNDLES.find(b => b.id === id);
+      return isIncluded(bundle) ? countOf(bundle, untiled, amounts).qty : 0;
+    };
+    return { walls: m2('wallTile'), floor: m2('floorTile') };
+  };
+  const usualVolumes = measure({ ...params, tiles: tilesWhen(isUsual, {}) });
+  const volumes = measure({ ...params, tiles: tilesWhen(isOn, changes) });
+
+  const bundles = BUNDLES.filter(b => (!b.only || b.only.includes(state)) && (!b.needs || isOn(BUNDLES.find(n => n.id === b.needs)))).map(b => {
+    const { base, qty, max } = countOf(b, volumes, changes);
+    const qtyOf = w => {
+      if (w.whole) return volumes[w.measure];
+      const ours = Math.round(volumes[w.measure]);
+      return w.fixed ? Math.min(ours, qty) : Math.round(base && ours * qty / base);
+    };
     const works = WORKS.filter(w => w.bundle === b.id)
-      .map(w => ({ ...w, qty: w.whole ? volumes[w.measure] : Math.round(Math.round(volumes[w.measure]) * (w.fixed ? 1 : qty / base)) }))
-      .filter(w => w.qty > 0);
+      .map(w => ({ ...w, qty: qtyOf(w) }))
+      .filter(w => w.qty > 0)
+      .map(w => ({ ...w, sum: w.price * w.qty, on: !w.option || (choice[w.option] ?? !off.includes(w.option)) }));
     return {
       id: b.id,
-      name: b.name[params.finish] ?? b.name,
+      name: b.name[finish] ?? b.name,
       base,
       qty,
+      max,
       unit: b.count?.unit,
-      on: choice[b.id] ?? (!b.states || b.states.includes(params.state)),
-      sum: works.reduce((s, w) => s + w.price * w.qty, 0),
+      on: isOn(b),
+      sum: works.reduce((s, w) => s + (w.on ? w.sum : 0), 0),
+      usualSum: isUsual(b)
+        ? WORKS.filter(w => w.bundle === b.id && !off.includes(w.option)).reduce((s, w) => s + w.price * Math.round(usualVolumes[w.measure]), 0)
+        : 0,
+      needs: b.needs,
+      onWalls: b.onWalls,
+      byVolume: b.byVolume?.includes(state),
       works,
     };
   });
+  const share = shareOfUsual(bundles.filter(b => !b.byVolume));
+  return bundles.map(b => (b.byVolume ? { ...b, share, sum: b.sum * share } : b));
+}
+
+// Яку частину звичайного для цього стану ремонту людина залишила: 1 — усе (або більше), 0 — нічого
+function shareOfUsual(bundles) {
+  const usual = bundles.reduce((s, b) => s + b.usualSum, 0);
+  return usual ? Math.min(1, totalOf(bundles) / usual) : 1;
 }
 
 // extras: { design: { on, m2 }, furniture: { on, m2 } }; rate — гривень за долар
@@ -71,8 +154,9 @@ const totalOf = bundles => bundles.reduce((s, b) => s + (b.on ? b.sum : 0), 0);
 export function estimate(params, { choice = {}, changes = {}, extras = {}, rate = 0 } = {}) {
   const bundles = bundlesFor(params, choice, changes);
   // «Ще не знаю»: вилка від дешевшого варіанта (шпалери) до дорожчого (фарба)
+  // (у гаражі дешевша фарба, тому порядок визначаємо за сумою)
   const [low, high] = params.finish === 'unknown'
-    ? ['wallpaper', 'paint'].map(finish => totalOf(bundlesFor({ ...params, finish }, choice, changes)))
+    ? ['wallpaper', 'paint'].map(finish => totalOf(bundlesFor({ ...params, finish }, choice, changes))).sort((a, b) => a - b)
     : [totalOf(bundles), totalOf(bundles)];
   const more = extrasFor(extras, rate);
   const extraSum = edge => more.reduce((s, x) => s + (x.on ? x.sum * edge(x) : 0), 0);

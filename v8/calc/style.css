@@ -13,13 +13,15 @@
 .calc h3:focus { outline: none; }
 .calc .pill { border-radius: 6px; white-space: normal; text-align: center; }
 
-.calc .ask__bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 26px; }
+.calc .ask__bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 0 0 26px; }
 .calc .ask__bar i { height: 5px; border-radius: 3px; background: var(--line); }
 .calc .ask__bar .is-on { background: var(--accent); }
 .calc .ask h3 { font: 600 clamp(24px, 2.6vw, 32px)/1.15 var(--display); text-transform: uppercase; }
 .calc .answers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 16px; }
 .calc .answers button { grid-column: span 2; min-height: 84px; color: inherit; cursor: pointer; padding: 14px 18px; border: 1.5px solid var(--line); border-radius: 4px; background: none; text-align: left; transition: border-color .15s, background .15s; }
-.calc .answers button:nth-child(n+4) { grid-column: span 3; }
+.calc .answers--grid button:nth-of-type(n+7), .calc .answers--half button { grid-column: span 3; }
+.calc .answers p { grid-column: 1 / -1; font-weight: 600; font-size: 16px; color: var(--muted); }
+.calc .answers p:not(:first-child) { margin-top: 8px; }
 .calc .answers--wide button { grid-column: 1 / -1 !important; min-height: 72px; }
 .calc .answers b { display: block; font-size: 19px; font-weight: 600; line-height: 1.25; }
 .calc .answers small { display: block; margin-top: 2px; font-size: 15px; color: var(--muted); }
@@ -33,11 +35,11 @@
 .calc .res__top h3 { font-size: 17px; font-weight: 500; color: var(--muted); }
 .calc .res__top { padding-top: 14px; margin-top: -14px; }
 .calc .res__sum { font: 600 clamp(28px, 3.7vw, 50px)/1.15 var(--display); color: var(--accent-text); }
-.calc .res__less { font-weight: 600; font-size: 15px; }
 .calc .res__note { font-size: 15px; color: var(--muted); }
 .calc .res__note b { color: var(--text); font-weight: 600; }
 .calc .tune { margin-top: 20px; }
 .calc .tune p { margin: 4px 0 8px; font-weight: 600; }
+.calc .tune__next { margin-top: 18px; }
 .calc .tune label, .calc .size label { display: flex; justify-content: space-between; font-weight: 600; }
 .calc input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; background: none; cursor: pointer; touch-action: pan-y; }
 .calc input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--fill), var(--line) var(--fill)); }
@@ -87,8 +89,27 @@
 .calc .stepper { display: flex; align-items: center; gap: 8px; padding: 0 0 12px 38px; }
 .calc .stepper span { margin-right: auto; font-size: 14px; line-height: 1.3; color: var(--muted); }
 .calc .stepper button { flex: none; width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--card); font-size: 22px; line-height: 1; touch-action: manipulation; }
-.calc .stepper button:hover { border-color: var(--accent-text); }
+.calc .stepper button:disabled { opacity: .35; cursor: default; }
+.calc .stepper button:not(:disabled):hover { border-color: var(--accent-text); }
 .calc .stepper output { min-width: 70px; text-align: center; font-size: 15px; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* склохолст і шпаклівка під фарбою */
+.calc .stepper:has(+ .suboptions:not([hidden])) { padding-bottom: 2px; }
+.calc .suboptions { padding: 0 0 10px 38px; }
+.calc .suboptions label { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.calc .suboptions input { width: 22px; height: 22px; accent-color: var(--accent); cursor: pointer; }
+.calc .suboptions span::first-letter { text-transform: uppercase; }
+.calc .suboptions span { display: block; }
+.calc .suboptions b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.calc .suboptions input:not(:checked) ~ * { color: var(--muted); }
+
+/* світильники й карниз — підпункти натяжної стелі */
+.calc .pick.is-part { grid-template-columns: 22px 1fr auto; gap: 10px; min-height: 44px; margin-left: 38px; border-top: 0; font-size: 15px; }
+.calc .pick.is-part input { width: 22px; height: 22px; }
+.calc .pick.is-part i { font-weight: 400; }
+.calc .pick.is-part b { font-weight: 500; font-size: 15px; }
+.calc .stepper.is-part { padding: 0 0 8px; }
+.calc .pick.is-part + .stepper[hidden] + .pick:not(.is-part) { margin-top: 8px; }
 
 .calc .size { padding: 4px 0 18px 38px; }
 .calc .size label { font-size: 15px; }
@@ -109,7 +130,6 @@
   .calc .own summary { padding: 14px 18px; }
   .calc .own summary small { font-size: 14px; }
   .calc .answers button { grid-column: span 3; min-height: 76px; padding: 12px 14px; }
-  .calc .answers button:first-child { grid-column: 1 / -1; }
   .calc .answers b { font-size: 18px; }
   .calc .pick { gap: 12px; }
   .calc .pick b { font-size: 15px; max-width: 104px; }
@@ -117,6 +137,8 @@
   .calc .cta__ask { gap: 0 14px; justify-content: space-between; }
   .calc .cta__ask span { flex-basis: 100%; }
   .calc .stepper { gap: 4px; padding-left: 36px; }
+  .calc .suboptions { padding-left: 36px; }
+  .calc .pick.is-part { margin-left: 36px; }
   .calc .stepper span { min-width: 0; font-size: 13px; }
   .calc .stepper output { min-width: 64px; }
 }

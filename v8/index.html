@@ -15,11 +15,11 @@
   <link rel="preload" as="image" href="../img/kitchen-1.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@500;600;700&family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
   <!-- ?v= — номер оновлення: міняти разом в усіх файлах v8 (команда в README), інакше браузер змішає старі стилі з новими скриптами -->
-  <link rel="stylesheet" href="base.css?v=20261229-0134-15">
-  <link rel="stylesheet" href="style.css?v=20261229-0134-15">
-  <link rel="stylesheet" href="calc/style.css?v=20261229-0134-15">
-  <link rel="stylesheet" href="themes.css?v=20261229-0134-15">
-  <script src="themes.js?v=20261229-0134-15"></script>
+  <link rel="stylesheet" href="base.css?v=20261229-0310-40">
+  <link rel="stylesheet" href="style.css?v=20261229-0310-40">
+  <link rel="stylesheet" href="calc/style.css?v=20261229-0310-40">
+  <link rel="stylesheet" href="themes.css?v=20261229-0310-40">
+  <script src="themes.js?v=20261229-0310-40"></script>
 </head>
 <body id="top">
 
@@ -95,9 +95,9 @@
     </div>
     <div class="rail" id="tiles" tabindex="0" aria-label="Послуги, гортайте вбік">
       <a href="#calc" class="tile"><img src="../img/living.jpg" alt="" loading="lazy"><span class="tile__t">Квартири під ключ</span><span class="tile__d">Новобудови й вторинка: чорнові та чистові роботи</span></a>
-      <a href="#calc" class="tile"><img src="../img/bedroom-2.jpg" alt="" loading="lazy"><span class="tile__t">Приватні будинки</span><span class="tile__d">Від фундаменту й каркаса до оздоблення</span></a>
-      <a href="#calc" class="tile"><img src="../img/site-2.jpg" alt="" loading="lazy"><span class="tile__t">Комерція</span><span class="tile__d">Офіси, цехи, заклади, інженерні мережі</span></a>
-      <a href="#calc" class="tile"><img src="../img/stone-texture.jpg" alt="" loading="lazy"><span class="tile__t">Фасади</span><span class="tile__d">Утеплення, оздоблення, балкони, протікання</span></a>
+      <a href="#calc" class="tile" data-place="house"><img src="../img/bedroom-2.jpg" alt="" loading="lazy"><span class="tile__t">Приватні будинки</span><span class="tile__d">Від фундаменту й каркаса до оздоблення</span></a>
+      <a href="#calc" class="tile" data-place="shop"><img src="../img/site-2.jpg" alt="" loading="lazy"><span class="tile__t">Комерція</span><span class="tile__d">Офіси, цехи, заклади, інженерні мережі</span></a>
+      <a href="#contacts" class="tile"><img src="../img/stone-texture.jpg" alt="" loading="lazy"><span class="tile__t">Фасади</span><span class="tile__d">Утеплення, оздоблення, балкони, протікання</span></a>
       <a href="#calc" class="tile"><img src="../img/site-1.jpg" alt="" loading="lazy"><span class="tile__t">Машинна штукатурка</span><span class="tile__d">Рівні стіни швидше і чистіше, ніж вручну</span></a>
       <a href="#calc" class="tile"><img src="../img/stone.jpg" alt="" loading="lazy"><span class="tile__t">Комплектація</span><span class="tile__d">Закупівля за кошторисом, доставка, зберігання</span></a>
     </div>
@@ -221,7 +221,7 @@
     <div class="wrap calc">
       <div class="calc__intro">
         <h2 class="big">Скільки коштує <em>ваш ремонт</em></h2>
-        <p class="sec__sub">Три натискання, і побачите суму. Телефон не потрібен.</p>
+        <p class="sec__sub">Кілька натискань, і побачите суму. Телефон не потрібен.</p>
         <ol class="path" id="path">
           <li>Дізнайтеся ціну</li>
           <li>Уточніть її під себе</li>
@@ -229,9 +229,9 @@
         </ol>
       </div>
       <div class="calc__card" id="calcCard">
-        <!-- три питання -->
+        <!-- питання -->
         <div class="ask" id="ask">
-          <div class="ask__bar" id="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="ask__bar" id="bar" aria-hidden="true"></div>
           <h3 id="question" tabindex="-1"></h3>
           <div class="answers" id="answers"></div>
           <button type="button" class="link" id="back">Назад</button>
@@ -242,7 +242,6 @@
           <div class="res__top">
             <h3 id="resTitle" tabindex="-1"></h3>
             <p class="res__sum" id="sum" aria-live="polite"></p>
-            <p class="res__less" id="less" hidden></p>
           </div>
           <p class="res__note" id="note"></p>
 
@@ -255,6 +254,10 @@
               <input type="range" id="area" min="20" max="200">
               <p id="ceilingsLabel">Висота стель</p>
               <div class="presets" id="ceilings" role="group" aria-labelledby="ceilingsLabel"></div>
+              <div class="tune__next" id="floorsBox" hidden>
+                <p id="floorsLabel">Скільки поверхів</p>
+                <div class="presets" id="floors" role="group" aria-labelledby="floorsLabel"></div>
+              </div>
             </div>
             <p class="own__h">Які роботи потрібні?</p>
             <div id="bundles"></div>
@@ -286,7 +289,7 @@
             </form>
             <div id="leadSent" class="cta__sent" tabindex="-1" hidden>
               <h4>Заявку надіслано</h4>
-              <p>Менеджер уже має ваш прорахунок і зв’яжеться з вами.</p>
+              <p>Менеджер уже має вашу заявку і зв’яжеться з вами.</p>
             </div>
             <div class="cta__ask">
               <span>Є запитання?</span>
@@ -296,7 +299,7 @@
             </div>
           </div>
 
-          <button type="button" class="link" id="again">Порахувати іншу квартиру</button>
+          <button type="button" class="link" id="again">Порахувати інший об’єкт</button>
         </div>
       </div>
     </div>
@@ -424,10 +427,10 @@
   <a href="#calc" class="dock__go">Розрахувати вартість</a>
 </div>
 
-<script src="app.js?v=20261229-0134-15" defer></script>
-<script type="module" src="calc/app.js?v=20261229-0134-15"></script>
-<script src="prices.js?v=20261229-0134-15" defer></script>
-<script src="objects.js?v=20261229-0134-15" defer></script>
-<script src="lightbox.js?v=20261229-0134-15" defer></script>
+<script src="app.js?v=20261229-0310-40" defer></script>
+<script type="module" src="calc/app.js?v=20261229-0310-40"></script>
+<script src="prices.js?v=20261229-0310-40" defer></script>
+<script src="objects.js?v=20261229-0310-40" defer></script>
+<script src="lightbox.js?v=20261229-0310-40" defer></script>
 </body>
 </html>
