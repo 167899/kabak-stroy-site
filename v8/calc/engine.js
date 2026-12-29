@@ -1,5 +1,5 @@
 // Розрахунок без прив'язки до сторінки: параметри приміщення → обсяги → суми.
-import { BUNDLES, WORKS, EXTRAS, NORMS as N, SPREAD } from './prices.js?v=20261229-0352-42';
+import { BUNDLES, WORKS, EXTRAS, NORMS as N, SPREAD } from './prices.js?v=20261229-0414-44';
 
 const PAINT_SHARE = { wallpaper: 0, unknown: 0.5, paint: 1 };
 
@@ -87,7 +87,7 @@ const giveBack = ({ floor = 0 }, m2) => (floor < 0 ? Math.min(0, floor + m2) : f
 // changes: { [bundleId]: число } — на скільки людина збільшила (+) чи зменшила (−) нашу кількість.
 // Саме різниця, а не нове число: «мінус 5 м² за шафою» лишається правильним, коли змінили площу квартири.
 function bundlesFor(params, choice, changes) {
-  const { state, finish, off = [] } = params;
+  const { state, finish, off = [], auxiliaryShare } = params;
   const isUsual = b => !off.includes(b.id) && (!b.states || b.states.includes(state));   // увімкнено без участі людини
   const isOn = b => choice[b.id] ?? isUsual(b);
 
@@ -127,12 +127,13 @@ function bundlesFor(params, choice, changes) {
         : 0,
       needs: b.needs,
       onWalls: b.onWalls,
-      byVolume: b.byVolume?.includes(state),
+      byVolume: b.byVolume,
       works,
     };
   });
-  const share = shareOfUsual(bundles.filter(b => !b.byVolume));
-  return bundles.map(b => (b.byVolume ? { ...b, share, sum: b.sum * share } : b));
+  const others = bundles.filter(b => !b.byVolume);
+  const shareOf = b => (auxiliaryShare ? Math.min(1, totalOf(others) * auxiliaryShare / b.sum) : shareOfUsual(others));
+  return bundles.map(b => (b.byVolume ? { ...b, share: shareOf(b), sum: b.sum * shareOf(b) } : b));
 }
 
 // Яку частину звичайного для цього стану ремонту людина залишила: 1 — усе (або більше), 0 — нічого
