@@ -1,5 +1,5 @@
 // Розрахунок без прив'язки до сторінки: параметри приміщення → обсяги → суми.
-import { BUNDLES, WORKS, EXTRAS, NORMS as N, SPREAD } from './prices.js?v=20261229-0414-44';
+import { BUNDLES, WORKS, EXTRAS, NORMS as N, SPREAD } from './prices.js?v=20261229-0458-50';
 
 const PAINT_SHARE = { wallpaper: 0, unknown: 0.5, paint: 1 };
 
@@ -90,6 +90,7 @@ function bundlesFor(params, choice, changes) {
   const { state, finish, off = [], auxiliaryShare } = params;
   const isUsual = b => !off.includes(b.id) && (!b.states || b.states.includes(state));   // увімкнено без участі людини
   const isOn = b => choice[b.id] ?? isUsual(b);
+  const isFull = b => !off.includes(b.id) && !b.only && (!b.states || b.states.includes('bare'));   // повний ремонт з голого бетону
 
   const untiled = measure(params);
   const tilesWhen = (isIncluded, amounts) => {
@@ -99,7 +100,7 @@ function bundlesFor(params, choice, changes) {
     };
     return { walls: m2('wallTile'), floor: m2('floorTile') };
   };
-  const usualVolumes = measure({ ...params, tiles: tilesWhen(isUsual, {}) });
+  const fullVolumes = measure({ ...params, tiles: tilesWhen(isFull, {}) });
   const volumes = measure({ ...params, tiles: tilesWhen(isOn, changes) });
 
   const bundles = BUNDLES.filter(b => (!b.only || b.only.includes(state)) && (!b.needs || isOn(BUNDLES.find(n => n.id === b.needs)))).map(b => {
@@ -122,24 +123,19 @@ function bundlesFor(params, choice, changes) {
       unit: b.count?.unit,
       on: isOn(b),
       sum: works.reduce((s, w) => s + (w.on ? w.sum : 0), 0),
-      usualSum: isUsual(b)
-        ? WORKS.filter(w => w.bundle === b.id && !off.includes(w.option)).reduce((s, w) => s + w.price * Math.round(usualVolumes[w.measure]), 0)
-        : 0,
       needs: b.needs,
       onWalls: b.onWalls,
       byVolume: b.byVolume,
       works,
     };
   });
+  // Підсобні — та сама частка від повного ремонту за будь-якого стану: за однакову роботу вони однакові
   const others = bundles.filter(b => !b.byVolume);
-  const shareOf = b => (auxiliaryShare ? Math.min(1, totalOf(others) * auxiliaryShare / b.sum) : shareOfUsual(others));
+  const fullIds = BUNDLES.filter(b => !b.byVolume && isFull(b)).map(b => b.id);
+  const fullSum = WORKS.filter(w => fullIds.includes(w.bundle) && !off.includes(w.option))
+    .reduce((s, w) => s + w.price * Math.round(fullVolumes[w.measure]), 0);
+  const shareOf = b => (auxiliaryShare ? Math.min(1, totalOf(others) * auxiliaryShare / b.sum) : Math.min(1, totalOf(others) / fullSum));
   return bundles.map(b => (b.byVolume ? { ...b, share: shareOf(b), sum: b.sum * shareOf(b) } : b));
-}
-
-// Яку частину звичайного для цього стану ремонту людина залишила: 1 — усе (або більше), 0 — нічого
-function shareOfUsual(bundles) {
-  const usual = bundles.reduce((s, b) => s + b.usualSum, 0);
-  return usual ? Math.min(1, totalOf(bundles) / usual) : 1;
 }
 
 // extras: { design: { on, m2 }, furniture: { on, m2 } }; rate — гривень за долар

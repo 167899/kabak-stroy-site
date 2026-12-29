@@ -14,28 +14,43 @@ em { font-family: inherit; font-style: normal; font-weight: inherit; color: var(
 .tile, .rev, .steps li, .quiz__card, .collage figure img, .live__row img, .team__photo img, .promises li, .opts span { border-radius: 4px; }
 .pill, .msgr a, .result__send input, .dock a { border-radius: 6px; }
 
-/* перший екран */
-.hero { padding: 0; display: grid; }
-.mosaic { grid-area: 1 / 1; display: grid; grid-template-columns: 1.35fr 1fr 1.15fr; gap: 4px; height: min(90svh, 860px); min-height: 560px; position: relative; }
-.mosaic img { width: 100%; height: 100%; object-fit: cover; }
-.mosaic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--shade-rgb), .96) 0%, rgba(var(--shade-rgb), .7) 38%, rgba(var(--shade-rgb), .1) 70%, rgba(var(--shade-rgb), .25) 100%); }
-.h8 { grid-area: 1 / 1; align-self: end; position: relative; z-index: 2; padding-bottom: clamp(32px, 5vw, 64px); }
+/* перший екран: фото стоїть на місці, а текст їде вгору.
+   fixed усередині clip-path замість background-attachment: fixed, бо той не працює на айфонах */
+.hero { padding: 0; display: grid; clip-path: inset(0); }
+.mosaic { --above: calc(var(--head) + var(--bar)); position: fixed; inset: var(--above) 0 auto; height: calc(100lvh - var(--above)); display: grid; grid-template-columns: 1.35fr 1fr 1.15fr; gap: 4px; }
+.mosaic > div { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; animation: hero-drift 16s ease-in-out infinite alternate; }
+.mosaic__b img { animation-direction: alternate-reverse; }
+/* у кімнатах по черзі вмикається світло; далі фото ледь помітно наближається */
+.mosaic > div::after { content: ""; position: absolute; inset: 0; background: rgb(var(--shade-rgb)); opacity: 0; animation: hero-light 1.3s .25s backwards; }
+.mosaic > .mosaic__b::after { animation-delay: .7s; }
+.mosaic > .mosaic__c::after { animation-delay: 1.15s; }
+.hero.is-away .mosaic img { animation-play-state: paused; }
+@keyframes hero-drift { to { transform: scale(1.08); } }
+@keyframes hero-light { 0%, 8% { opacity: .85; } 16% { opacity: .3; } 26% { opacity: .75; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mosaic img, .mosaic > div::after { animation: none; } }
+/* рівне затемнення на фото плюс м’яке за текстом: воно їде разом із ним, тож текст читається над будь-якою частиною фото */
+.mosaic::after { content: ""; position: absolute; inset: 0; background: rgba(var(--shade-rgb), .2); }
+.hero::before { content: ""; grid-area: 1 / 1; position: relative; z-index: 1; background: linear-gradient(to bottom, rgba(var(--shade-rgb), 0) 5%, rgba(var(--shade-rgb), .6) 50%); }
+.h8 { grid-area: 1 / 1; display: grid; align-content: end; min-height: clamp(560px, 90svh, 860px); position: relative; z-index: 2; padding-bottom: clamp(32px, 5vw, 64px); }
 .h8__title { font-size: clamp(56px, 9.6vw, 156px); line-height: .92; text-transform: uppercase; max-width: 12ch; }
 .h8 .hero__foot { grid-column: auto; margin-top: 28px; max-width: 980px; }
 .h8 .hero__lead { color: rgba(238, 240, 232, .85); }
-.hero .stats { grid-area: 2 / 1; margin-top: 0; }
+/* цифри — під фото, на рівному фоні: над нерухомим фото вони рябіли */
+.hero::after { content: ""; grid-area: 2 / 1; position: relative; z-index: 1; background: var(--bg); }
+.hero .stats { grid-area: 2 / 1; position: relative; z-index: 2; margin-top: 0; border-top: 0; }
 
 @media (max-width: 1100px) {
   .h8 .hero__foot { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .mosaic { grid-template-columns: 1fr; height: 84svh; min-height: 600px; }
-  .mosaic::after { background: linear-gradient(to top, rgba(var(--shade-rgb), .97) 0%, rgba(var(--shade-rgb), .8) 45%, rgba(var(--shade-rgb), .15) 80%, rgba(var(--shade-rgb), .3) 100%); }
-  .mosaic__a, .mosaic__c { display: none; }
+  .mosaic { grid-template-columns: 1fr; }
+  .hero::before { background: linear-gradient(to bottom, rgba(var(--shade-rgb), 0) 5%, rgba(var(--shade-rgb), .6) 38%); }
+  .h8 { min-height: max(600px, 84svh); }
+  .mosaic__b, .mosaic__c { display: none; }
   .h8__title { font-size: clamp(54px, 16vw, 68px); }
   .h8 .hero__foot { margin-top: 18px; gap: 18px; }
   .h8 .hero__lead { font-size: 15px; }
-  .hero .stats { margin-top: 8px; }
 }
 
 /* наші об’єкти: кожен об’єкт — окрема стрічка фото однакової висоти */

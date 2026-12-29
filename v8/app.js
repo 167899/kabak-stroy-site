@@ -18,6 +18,29 @@ $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 const dock = $('#dock');
 const hero = $('.hero');
 addEventListener('scroll', () => dock.classList.toggle('is-shown', scrollY > hero.offsetHeight * 0.7), { passive: true });
+new IntersectionObserver(([e]) => hero.classList.toggle('is-away', !e.isIntersecting)).observe(hero);   // фото не рухається, коли його не видно
+
+// ---------- цифри дораховують до свого значення, коли з'являються на екрані ----------
+function countUp(el) {
+  const final = el.textContent;
+  const target = Number(final.replace(/\D/g, ''));
+  const start = performance.now();
+  const tick = now => {
+    const left = 1 - Math.min(1, Math.max(0, now - start) / 1400);
+    const n = Math.round(target * (1 - left ** 3));
+    el.textContent = left ? String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + (final.endsWith('+') ? '+' : '') : final;
+    if (left) requestAnimationFrame(tick);
+  };
+  tick(start);
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const seen = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach(e => {
+    seen.unobserve(e.target);
+    countUp(e.target);
+  }));
+  $$('.stats dd').forEach(el => seen.observe(el));
+}
+
 const covering = new Set();
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => e.isIntersecting ? covering.add(e.target) : covering.delete(e.target));
