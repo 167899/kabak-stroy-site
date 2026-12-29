@@ -42,11 +42,17 @@
       const button = e.target.closest('button');
       if (!button) return;
       show(find(button.dataset.id));
+      centre(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
       localStorage.setItem(KEY, current.id);
     });
+    // обраний колір їде на середину видимої частини рядка (праворуч її закриває назва): видно, що є ще кольори з обох боків
+    const row = bar.firstElementChild, name = bar.querySelector('p');
+    const centre = behavior => {
+      const dot = bar.querySelector('[aria-pressed="true"]').getBoundingClientRect(), box = row.getBoundingClientRect();
+      const visible = box.width - name.offsetWidth;
+      row.scrollTo({ left: row.scrollLeft + dot.left + dot.width / 2 - box.left - visible / 2, behavior });
+    };
     show(current);
-    // обраний колір має бути видно в рядку, навіть якщо він наприкінці
-    const row = bar.firstElementChild, picked = bar.querySelector('[aria-pressed="true"]');
-    row.scrollLeft = picked.offsetLeft - row.clientWidth / 2;
+    centre('instant');
   });
 })();
